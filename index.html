@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fin Procedures — Enablement Hub</title>
+<style>
+  /* ─── Theme Variables ─── */
+  [data-theme="light"] {
+    --bg: #f5f5f7;
+    --surface: #ffffff;
+    --surface-2: #f0f0f3;
+    --border: #e0e0e6;
+    --text: #1a1a2e;
+    --text-muted: #6b6b80;
+    --accent: #6c5ce7;
+    --accent-light: #7c6cf0;
+    --accent-bg: rgba(108,92,231,0.06);
+    --accent-border: rgba(108,92,231,0.15);
+    --green: #00a67d;
+    --green-bg: rgba(0,166,125,0.06);
+    --green-border: rgba(0,166,125,0.15);
+    --yellow: #d19a00;
+    --yellow-bg: rgba(209,154,0,0.06);
+    --yellow-border: rgba(209,154,0,0.15);
+    --red: #e04040;
+    --red-bg: rgba(224,64,64,0.06);
+    --red-border: rgba(224,64,64,0.15);
+    --blue: #2d7ff9;
+    --blue-bg: rgba(45,127,249,0.06);
+    --blue-border: rgba(45,127,249,0.15);
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-lg: 0 4px 12px rgba(0,0,0,0.08);
+    --gradient-text-from: var(--text);
+    --gradient-text-to: var(--accent);
+    --option-hover-bg: rgba(108,92,231,0.04);
+    --option-selected-bg: rgba(108,92,231,0.08);
+    --ring-bg-stroke: #e8e8ee;
+  }
+  [data-theme="dark"] {
+    --bg: #0a0a0f;
+    --surface: #14141f;
+    --surface-2: #1c1c2e;
+    --border: #2a2a40;
+    --text: #e8e8f0;
+    --text-muted: #8888a0;
+    --accent: #6c5ce7;
+    --accent-light: #a29bfe;
+    --accent-bg: rgba(108,92,231,0.08);
+    --accent-border: rgba(108,92,231,0.2);
+    --green: #00d2a0;
+    --green-bg: rgba(0,210,160,0.08);
+    --green-border: rgba(0,210,160,0.2);
+    --yellow: #ffc53d;
+    --yellow-bg: rgba(255,197,61,0.08);
+    --yellow-border: rgba(255,197,61,0.2);
+    --red: #ff6b6b;
+    --red-bg: rgba(255,107,107,0.08);
+    --red-border: rgba(255,107,107,0.2);
+    --blue: #4facfe;
+    --blue-bg: rgba(79,172,254,0.08);
+    --blue-border: rgba(79,172,254,0.2);
+    --shadow: 0 1px 3px rgba(0,0,0,0.3);
+    --shadow-lg: 0 4px 12px rgba(0,0,0,0.4);
+    --gradient-text-from: var(--text);
+    --gradient-text-to: var(--accent-light);
+    --option-hover-bg: rgba(108,92,231,0.05);
+    --option-selected-bg: rgba(108,92,231,0.1);
+    --ring-bg-stroke: var(--surface-2);
+  }
+  :root { --radius: 16px; --radius-sm: 10px; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg); color: var(--text);
+    min-height: 100vh; overflow-x: hidden;
+    transition: background 0.3s, color 0.3s;
+  }
+  .top-bar {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(12px); transition: background 0.3s, border-color 0.3s;
+  }
+  .top-bar-inner {
+    max-width: 800px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between; height: 56px;
+  }
+  .top-bar-brand { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; }
+  .top-bar-brand span { color: var(--accent); }
+  .theme-toggle {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 20px; padding: 4px; cursor: pointer;
+  }
+  .theme-toggle-option {
+    width: 30px; height: 30px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; border: none; background: transparent; cursor: pointer; transition: all 0.3s;
+  }
+  .theme-toggle-option.active { background: var(--accent); box-shadow: 0 2px 6px rgba(108,92,231,0.3); }
+  .theme-toggle-option.active span { filter: brightness(10); }
+  .tab-nav { background: var(--surface); border-bottom: 1px solid var(--border); transition: background 0.3s; }
+  .tab-nav-inner { max-width: 800px; margin: 0 auto; padding: 0 24px; display: flex; width: 100%; }
+  .tab-btn {
+    flex: 1; padding: 14px 20px; font-size: 13px; font-weight: 600;
+    color: var(--text-muted); background: transparent; border: none;
+    border-bottom: 2px solid transparent; cursor: pointer; transition: all 0.2s;
+    font-family: inherit; text-align: center; display: flex; align-items: center;
+    justify-content: center; gap: 8px;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .tab-btn.disabled { opacity: 0.4; cursor: not-allowed; }
+  .tab-btn .tab-badge {
+    font-size: 9px; padding: 2px 6px; border-radius: 8px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+  .container { max-width: 720px; margin: 0 auto; padding: 40px 24px 80px; }
+  .header { text-align: center; margin-bottom: 48px; }
+  .header-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 20px; padding: 6px 14px; font-size: 12px;
+    color: var(--accent); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px;
+  }
+  .header h1 {
+    font-size: 36px; font-weight: 700; line-height: 1.2; margin-bottom: 12px;
+    background: linear-gradient(135deg, var(--gradient-text-from) 0%, var(--gradient-text-to) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .header p { font-size: 16px; color: var(--text-muted); line-height: 1.6; max-width: 520px; margin: 0 auto; }
+  .progress-container { margin-bottom: 40px; }
+  .progress-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .progress-label { font-size: 13px; color: var(--text-muted); }
+  .progress-step { font-size: 13px; color: var(--accent); font-weight: 600; }
+  .progress-bar { height: 6px; background: var(--surface-2); border-radius: 3px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-light)); border-radius: 3px; transition: width 0.5s cubic-bezier(0.4,0,0.2,1); }
+  .dimension-header { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+  .dimension-icon { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+  .dimension-icon.usecase { background: var(--blue-bg); border: 1px solid var(--blue-border); }
+  .dimension-icon.process { background: var(--green-bg); border: 1px solid var(--green-border); }
+  .dimension-icon.technical { background: var(--yellow-bg); border: 1px solid var(--yellow-border); }
+  .dimension-icon.org { background: var(--accent-bg); border: 1px solid var(--accent-border); }
+  .dimension-title { font-size: 20px; font-weight: 700; }
+  .dimension-subtitle { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+  .question-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; margin-bottom: 20px; transition: border-color 0.3s; box-shadow: var(--shadow); }
+  .question-card.answered { border-color: var(--accent-border); }
+  .question-number { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+  .question-text { font-size: 16px; font-weight: 600; line-height: 1.5; margin-bottom: 6px; }
+  .question-helper { font-size: 13px; color: var(--text-muted); margin-bottom: 18px; line-height: 1.5; }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; transition: all 0.2s; font-size: 14px; line-height: 1.4; }
+  .option:hover { border-color: var(--accent); background: var(--option-hover-bg); }
+  .option.selected { border-color: var(--accent); background: var(--option-selected-bg); }
+  .option-radio { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--border); flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+  .option.selected .option-radio { border-color: var(--accent); background: var(--accent); }
+  .option.selected .option-radio::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: white; }
+  .nav-buttons { display: flex; justify-content: space-between; margin-top: 36px; }
+  .btn { padding: 14px 28px; border-radius: var(--radius-sm); font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.2s; border: none; font-family: inherit; }
+  .btn-secondary { background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--border); }
+  .btn-secondary:hover { color: var(--text); border-color: var(--text-muted); }
+  .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-light)); color: white; }
+  .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+  .btn-primary:disabled { opacity: 0.3; cursor: not-allowed; transform: none; }
+  .results-container { display: none; }
+  .results-container.visible { display: block; }
+  .overall-score { text-align: center; padding: 48px 32px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 32px; position: relative; overflow: hidden; box-shadow: var(--shadow-lg); }
+  .overall-score::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--accent-light), var(--green)); }
+  .score-ring { width: 160px; height: 160px; margin: 0 auto 24px; position: relative; }
+  .score-ring svg { transform: rotate(-90deg); width: 160px; height: 160px; }
+  .score-ring-bg { fill: none; stroke: var(--ring-bg-stroke); stroke-width: 10; }
+  .score-ring-fill { fill: none; stroke-width: 10; stroke-linecap: round; transition: stroke-dashoffset 1.5s cubic-bezier(0.4,0,0.2,1), stroke 0.5s; }
+  .score-value { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font-size: 42px; font-weight: 800; }
+  .score-suffix { font-size: 18px; font-weight: 400; color: var(--text-muted); }
+  .readiness-label { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+  .readiness-summary { font-size: 15px; color: var(--text-muted); line-height: 1.6; max-width: 480px; margin: 0 auto; }
+  .dimension-result { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 20px; overflow: hidden; box-shadow: var(--shadow); }
+  .dimension-result-header { display: flex; align-items: center; gap: 14px; padding: 22px 24px; cursor: pointer; transition: background 0.2s; }
+  .dimension-result-header:hover { background: var(--surface-2); }
+  .dim-score-badge { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800; flex-shrink: 0; }
+  .dim-score-badge.high { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+  .dim-score-badge.mid { background: var(--yellow-bg); color: var(--yellow); border: 1px solid var(--yellow-border); }
+  .dim-score-badge.low { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+  .dim-info { flex: 1; }
+  .dim-info h3 { font-size: 16px; font-weight: 700; margin-bottom: 3px; }
+  .dim-status { font-size: 13px; font-weight: 600; }
+  .dim-status.high { color: var(--green); }
+  .dim-status.mid { color: var(--yellow); }
+  .dim-status.low { color: var(--red); }
+  .dim-chevron { color: var(--text-muted); font-size: 18px; transition: transform 0.3s; }
+  .dimension-result.expanded .dim-chevron { transform: rotate(180deg); }
+  .dim-detail { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1); }
+  .dimension-result.expanded .dim-detail { max-height: 2000px; }
+  .dim-detail-inner { padding: 0 24px 24px; border-top: 1px solid var(--border); }
+  .action-plan-title { font-size: 14px; font-weight: 700; color: var(--accent); margin: 20px 0 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .action-step { display: flex; gap: 12px; margin-bottom: 16px; padding: 16px; background: var(--surface-2); border-radius: var(--radius-sm); border: 1px solid var(--border); }
+  .action-step-num { width: 28px; height: 28px; border-radius: 8px; background: var(--accent-bg); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; margin-top: 2px; border: 1px solid var(--accent-border); }
+  .action-step h4 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .action-step p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+  .stakeholder-tip { display: flex; gap: 10px; padding: 14px 16px; background: var(--accent-bg); border: 1px solid var(--accent-border); border-radius: var(--radius-sm); margin-top: 12px; }
+  .stakeholder-tip-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .stakeholder-tip p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+  .stakeholder-tip strong { color: var(--text); }
+  .objection-card { padding: 14px 16px; background: var(--surface-2); border-radius: var(--radius-sm); border: 1px solid var(--border); margin-top: 10px; }
+  .objection-label { font-size: 11px; color: var(--red); text-transform: uppercase; letter-spacing: 0.8px; font-weight: 700; margin-bottom: 4px; }
+  .objection-q { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+  .objection-a { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+  .good-news { display: flex; gap: 10px; padding: 14px 16px; background: var(--green-bg); border: 1px solid var(--green-border); border-radius: var(--radius-sm); margin-top: 16px; }
+  .good-news p { font-size: 13px; color: var(--green); line-height: 1.6; }
+  .next-steps-cta { text-align: center; margin-top: 40px; padding: 32px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+  .next-steps-cta h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+  .next-steps-cta p { font-size: 14px; color: var(--text-muted); margin-bottom: 20px; line-height: 1.6; }
+  .cta-link { display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; background: linear-gradient(135deg, var(--accent), var(--accent-light)); color: white; text-decoration: none; border-radius: var(--radius-sm); font-weight: 600; font-size: 15px; transition: opacity 0.2s; }
+  .cta-link:hover { opacity: 0.9; }
+  .restart-link { display: inline-block; margin-top: 16px; font-size: 13px; color: var(--text-muted); cursor: pointer; text-decoration: underline; }
+  .restart-link:hover { color: var(--text); }
+  .phase-rec { display: flex; gap: 12px; padding: 18px; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); margin-top: 20px; }
+  .phase-num { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, var(--accent), var(--accent-light)); color: white; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; flex-shrink: 0; }
+  .phase-rec h4 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .phase-rec p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+  /* ─── ROI Calculator ─── */
+  .roi-calculator { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; margin-top: 28px; box-shadow: var(--shadow); }
+  .roi-title { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+  .roi-subtitle { font-size: 13px; color: var(--text-muted); margin-bottom: 24px; line-height: 1.5; }
+  .roi-inputs { display: flex; flex-direction: column; gap: 20px; margin-bottom: 24px; }
+  .roi-field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  .roi-field .field-helper { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; }
+  .roi-input-row { display: flex; align-items: center; gap: 8px; }
+  .roi-input-row .prefix, .roi-input-row .suffix { font-size: 14px; color: var(--text-muted); font-weight: 600; }
+  .roi-field input[type="number"] { width: 100%; max-width: 200px; padding: 10px 14px; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); font-size: 16px; font-weight: 600; font-family: inherit; outline: none; transition: border-color 0.2s; -moz-appearance: textfield; }
+  .roi-field input[type="number"]::-webkit-inner-spin-button, .roi-field input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
+  .roi-field input[type="number"]:focus { border-color: var(--accent); }
+  .roi-slider-row { display: flex; align-items: center; gap: 14px; }
+  .roi-slider-row input[type="range"] { flex: 1; height: 6px; -webkit-appearance: none; background: var(--surface-2); border-radius: 3px; outline: none; }
+  .roi-slider-row input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); cursor: pointer; border: 3px solid var(--surface); box-shadow: 0 1px 4px rgba(0,0,0,0.2); }
+  .roi-slider-value { font-size: 16px; font-weight: 700; color: var(--accent); min-width: 44px; text-align: right; }
+  .roi-results { display: none; border-top: 1px solid var(--border); padding-top: 24px; }
+  .roi-results.visible { display: block; }
+  .roi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+  .roi-stat { padding: 16px; border-radius: var(--radius-sm); background: var(--surface-2); border: 1px solid var(--border); }
+  .roi-stat-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; }
+  .roi-stat-value { font-size: 22px; font-weight: 800; }
+  .roi-stat-value.savings { color: var(--green); }
+  .roi-stat-value.cost { color: var(--text); }
+  .roi-stat-value.fin { color: var(--accent); }
+  .roi-stat-sub { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+  .roi-highlight { padding: 18px; border-radius: var(--radius-sm); background: var(--green-bg); border: 1px solid var(--green-border); text-align: center; }
+  .roi-highlight-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--green); font-weight: 700; margin-bottom: 4px; }
+  .roi-highlight-value { font-size: 32px; font-weight: 800; color: var(--green); }
+  .roi-highlight-sub { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+  .roi-note { font-size: 12px; color: var(--text-muted); margin-top: 16px; padding: 12px; background: var(--surface-2); border-radius: var(--radius-sm); line-height: 1.5; }
+
+  /* ─── Learning Path ─── */
+  .lp-xp-bar { display: flex; align-items: center; gap: 16px; padding: 16px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 32px; box-shadow: var(--shadow); }
+  .lp-xp-icon { font-size: 24px; }
+  .lp-xp-info { flex: 1; }
+  .lp-xp-label { font-size: 13px; color: var(--text-muted); margin-bottom: 4px; }
+  .lp-xp-nums { font-size: 14px; font-weight: 700; }
+  .lp-xp-nums span { color: var(--accent); }
+  .lp-xp-track { flex: 1; height: 8px; background: var(--surface-2); border-radius: 4px; overflow: hidden; min-width: 120px; }
+  .lp-xp-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-light)); border-radius: 4px; transition: width 0.6s; }
+  .lp-badges { display: flex; gap: 8px; }
+  .lp-badge { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; background: var(--surface-2); border: 2px solid var(--border); opacity: 0.35; transition: all 0.3s; }
+  .lp-badge.earned { opacity: 1; border-color: var(--accent); background: var(--accent-bg); box-shadow: 0 0 8px rgba(108,92,231,0.2); }
+  .lp-level-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 16px; overflow: hidden; box-shadow: var(--shadow); transition: border-color 0.3s; }
+  .lp-level-card.locked { opacity: 0.5; pointer-events: none; }
+  .lp-level-card.completed { border-color: var(--green-border); }
+  .lp-level-header { display: flex; align-items: center; gap: 14px; padding: 20px 24px; cursor: pointer; transition: background 0.2s; }
+  .lp-level-header:hover { background: var(--surface-2); }
+  .lp-level-num { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800; flex-shrink: 0; background: var(--accent-bg); color: var(--accent); border: 1px solid var(--accent-border); }
+  .lp-level-card.completed .lp-level-num { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
+  .lp-level-info { flex: 1; }
+  .lp-level-info h3 { font-size: 16px; font-weight: 700; margin-bottom: 2px; }
+  .lp-level-info p { font-size: 12px; color: var(--text-muted); }
+  .lp-level-status { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 12px; }
+  .lp-level-status.todo { background: var(--surface-2); color: var(--text-muted); }
+  .lp-level-status.active { background: var(--accent-bg); color: var(--accent); border: 1px solid var(--accent-border); }
+  .lp-level-status.done { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+  .lp-level-body { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1); }
+  .lp-level-card.expanded .lp-level-body { max-height: 8000px; }
+  .lp-level-inner { padding: 0 24px 24px; border-top: 1px solid var(--border); }
+  .lp-lesson { margin-top: 20px; }
+  .lp-lesson-title { font-size: 14px; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .lp-lesson-title .check { color: var(--green); }
+  .lp-lesson-content { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+  .lp-lesson-content strong { color: var(--text); }
+  .lp-lesson-content ul { margin: 8px 0 8px 20px; }
+  .lp-lesson-content li { margin-bottom: 4px; }
+  .lp-callout { margin: 12px 0; padding: 14px 16px; background: var(--accent-bg); border: 1px solid var(--accent-border); border-radius: var(--radius-sm); font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+  .lp-callout strong { color: var(--text); }
+  .lp-callout.warning { background: var(--yellow-bg); border-color: var(--yellow-border); }
+  .lp-callout.success { background: var(--green-bg); border-color: var(--green-border); }
+  .lp-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+  .lp-table th { text-align: left; padding: 8px 12px; background: var(--surface-2); border: 1px solid var(--border); font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); }
+  .lp-table td { padding: 8px 12px; border: 1px solid var(--border); color: var(--text-muted); line-height: 1.5; }
+  .lp-quiz-section { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
+  .lp-quiz-title { font-size: 14px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 16px; }
+  .lp-quiz-q { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 18px; margin-bottom: 14px; transition: border-color 0.3s; }
+  .lp-quiz-q.correct { border-color: var(--green-border); }
+  .lp-quiz-q.incorrect { border-color: var(--red-border); }
+  .lp-quiz-q-text { font-size: 14px; font-weight: 600; margin-bottom: 12px; line-height: 1.4; }
+  .lp-quiz-opts { display: flex; flex-direction: column; gap: 8px; }
+  .lp-quiz-opt { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; cursor: pointer; font-size: 13px; line-height: 1.4; transition: all 0.2s; }
+  .lp-quiz-opt:hover { border-color: var(--accent); }
+  .lp-quiz-opt.selected { border-color: var(--accent); background: var(--option-selected-bg); }
+  .lp-quiz-opt.correct-answer { border-color: var(--green); background: var(--green-bg); }
+  .lp-quiz-opt.wrong-answer { border-color: var(--red); background: var(--red-bg); opacity: 0.7; }
+  .lp-quiz-opt .dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--border); flex-shrink: 0; transition: all 0.2s; }
+  .lp-quiz-opt.selected .dot { border-color: var(--accent); background: var(--accent); }
+  .lp-quiz-opt.correct-answer .dot { border-color: var(--green); background: var(--green); }
+  .lp-quiz-explain { margin-top: 8px; padding: 10px 14px; background: var(--accent-bg); border-radius: 8px; font-size: 12px; color: var(--text-muted); line-height: 1.5; display: none; }
+  .lp-quiz-explain.visible { display: block; }
+  .lp-quiz-submit { margin-top: 20px; text-align: center; }
+  .lp-quiz-result { margin-top: 16px; padding: 16px; border-radius: var(--radius-sm); text-align: center; font-size: 15px; font-weight: 700; }
+  .lp-quiz-result.pass { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+  .lp-quiz-result.fail { background: var(--yellow-bg); color: var(--yellow); border: 1px solid var(--yellow-border); }
+
+  /* ─── Coming Soon ─── */
+  .coming-soon { text-align: center; padding: 80px 32px; }
+  .coming-soon-icon { font-size: 48px; margin-bottom: 20px; }
+  .coming-soon h2 { font-size: 24px; font-weight: 700; margin-bottom: 10px; }
+  .coming-soon p { font-size: 15px; color: var(--text-muted); line-height: 1.6; max-width: 420px; margin: 0 auto; }
+
+  /* ─── Share Modal ─── */
+  .share-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); backdrop-filter: blur(4px); z-index: 200; display: flex; align-items: center; justify-content: center; animation: fadeIn 0.2s; }
+  .share-modal { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; max-width: 440px; width: 90%; box-shadow: var(--shadow-lg); position: relative; }
+  .share-modal h3 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+  .share-modal .share-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 24px; line-height: 1.5; }
+  .share-field { margin-bottom: 16px; }
+  .share-field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  .share-field input { width: 100%; padding: 10px 14px; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); font-size: 14px; font-family: inherit; outline: none; transition: border-color 0.2s; }
+  .share-field input:focus { border-color: var(--accent); }
+  .share-field input::placeholder { color: var(--text-muted); opacity: 0.5; }
+  .share-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 24px; }
+  .share-close { position: absolute; top: 16px; right: 16px; width: 28px; height: 28px; border-radius: 8px; border: none; background: transparent; color: var(--text-muted); cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+  .share-close:hover { background: var(--surface-2); }
+  .share-success { text-align: center; padding: 20px; }
+  .share-success .check-big { font-size: 48px; margin-bottom: 12px; display: block; }
+  .share-preview { margin-top: 16px; padding: 14px; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 12px; color: var(--text-muted); line-height: 1.6; max-height: 120px; overflow-y: auto; }
+  .share-preview strong { color: var(--text); }
+  .share-error { color: var(--red); font-size: 13px; margin-top: 8px; }
+
+  /* ─── Build Your Case ─── */
+  .byc-section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; margin-bottom: 20px; box-shadow: var(--shadow); }
+  .byc-section-title { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+  .byc-section-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 20px; line-height: 1.5; }
+  .byc-stakeholder { display: flex; gap: 14px; padding: 18px; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: 12px; }
+  .byc-stakeholder-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+  .byc-stakeholder h4 { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+  .byc-stakeholder .role { font-size: 12px; color: var(--accent); font-weight: 600; margin-bottom: 6px; }
+  .byc-stakeholder p { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+  .byc-pitch-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: 14px; overflow: hidden; }
+  .byc-pitch-header { display: flex; align-items: center; gap: 12px; padding: 16px 18px; cursor: pointer; transition: background 0.2s; }
+  .byc-pitch-header:hover { background: var(--surface); }
+  .byc-pitch-header h4 { flex: 1; font-size: 14px; font-weight: 700; }
+  .byc-pitch-chevron { color: var(--text-muted); font-size: 14px; transition: transform 0.3s; }
+  .byc-pitch-card.expanded .byc-pitch-chevron { transform: rotate(180deg); }
+  .byc-pitch-body { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1); }
+  .byc-pitch-card.expanded .byc-pitch-body { max-height: 3000px; }
+  .byc-pitch-inner { padding: 0 18px 18px; font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+  .byc-pitch-inner strong { color: var(--text); }
+  .byc-pitch-inner ul { margin: 8px 0 8px 20px; }
+  .byc-pitch-inner li { margin-bottom: 4px; }
+  .byc-pitch-inner blockquote { margin: 12px 0; padding: 12px 16px; background: var(--accent-bg); border-left: 3px solid var(--accent); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-style: italic; }
+  .byc-objection { margin-bottom: 14px; }
+  .byc-objection-q { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--red); margin-bottom: 6px; }
+  .byc-objection-a { font-size: 13px; color: var(--text-muted); line-height: 1.6; padding-left: 24px; }
+  .byc-objection-a strong { color: var(--text); }
+  .byc-timeline { position: relative; padding-left: 28px; }
+  .byc-timeline::before { content: ''; position: absolute; left: 11px; top: 8px; bottom: 8px; width: 2px; background: var(--border); }
+  .byc-timeline-item { position: relative; margin-bottom: 20px; }
+  .byc-timeline-dot { position: absolute; left: -23px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--surface); }
+  .byc-timeline-item h4 { font-size: 13px; font-weight: 700; margin-bottom: 2px; }
+  .byc-timeline-item p { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+  .byc-checklist { list-style: none; }
+  .byc-checklist li { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13px; line-height: 1.5; color: var(--text-muted); }
+  .byc-checklist li:last-child { border-bottom: none; }
+  .byc-checklist .check { width: 20px; height: 20px; border-radius: 6px; border: 2px solid var(--border); flex-shrink: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; font-size: 11px; margin-top: 1px; }
+  .byc-checklist .check.checked { background: var(--green); border-color: var(--green); color: white; }
+  .byc-gap-link { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--accent); font-weight: 600; cursor: pointer; margin-top: 4px; text-decoration: none; }
+  .byc-gap-link:hover { text-decoration: underline; }
+  .byc-gap-summary { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+  .byc-gap-pill { padding: 8px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; }
+  .byc-gap-pill.ready { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+  .byc-gap-pill.gap { background: var(--yellow-bg); color: var(--yellow); border: 1px solid var(--yellow-border); }
+  .byc-gap-pill.blocker { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+
+  .fade-in { animation: fadeIn 0.4s ease-out; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  .quiz-section { display: none; }
+  .quiz-section.active { display: block; }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="top-bar-inner">
+    <div class="top-bar-brand"><span>✦</span> Fin Procedures Enablement Hub</div>
+    <div class="theme-toggle" onclick="toggleTheme()">
+      <button class="theme-toggle-option active" id="theme-light"><span>☀️</span></button>
+      <button class="theme-toggle-option" id="theme-dark"><span>🌙</span></button>
+    </div>
+  </div>
+</div>
+
+<div class="tab-nav">
+  <div class="tab-nav-inner">
+    <button class="tab-btn active" data-tab="readiness" onclick="switchTab('readiness',this)">Readiness Check</button>
+    <button class="tab-btn disabled" data-tab="buyin" id="tab-btn-buyin" onclick="switchTab('buyin',this)">Build Your Case <span class="tab-badge" id="buyin-lock">Locked</span></button>
+    <button class="tab-btn disabled" data-tab="learning" id="tab-btn-learning" onclick="switchTab('learning',this)">Learning Path <span class="tab-badge" id="learning-lock">Locked</span></button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- TAB: READINESS CHECK                        -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="tab-content active" id="tab-readiness">
+<div class="container">
+  <div class="header" id="header-section">
+    <div class="header-badge">✦ Readiness Assessment</div>
+    <h1>Are you ready for<br>Fin Procedures?</h1>
+    <p>Answer 12 questions across 4 dimensions to discover how ready you are to implement Fin Procedures — and get a tailored action plan for any gaps.</p>
+    <div style="margin-top:28px"><button class="btn btn-primary" onclick="startQuiz()" style="padding:16px 40px;font-size:16px;">Start Assessment →</button></div>
+  </div>
+  <div id="quiz-wrapper" style="display:none;">
+    <div class="progress-container">
+      <div class="progress-meta">
+        <span class="progress-label" id="progress-dimension">Use Case Clarity</span>
+        <span class="progress-step" id="progress-step">1 / 12</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:8.3%"></div></div>
+    </div>
+    <div id="questions-container"></div>
+    <div class="nav-buttons">
+      <button class="btn btn-secondary" id="btn-back" onclick="goBack()" style="display:none;">← Back</button>
+      <div style="flex:1"></div>
+      <button class="btn btn-primary" id="btn-next" onclick="goNext()" disabled>Next →</button>
+    </div>
+  </div>
+  <div class="results-container" id="results-container"></div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- TAB: LEARNING PATH                          -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="tab-content" id="tab-learning">
+<div class="container">
+  <div class="header" style="margin-bottom:32px;">
+    <div class="header-badge">✦ Learning Path</div>
+    <h1>Master Fin Procedures</h1>
+    <p>Learn how to build, test, and optimise Procedures. From understanding how they work to writing instructions, connecting APIs, and measuring performance.</p>
+  </div>
+
+  <!-- XP Bar -->
+  <div class="lp-xp-bar" id="lp-xp-bar">
+    <div class="lp-xp-icon">⚡</div>
+    <div class="lp-xp-info">
+      <div class="lp-xp-label">Progress</div>
+      <div class="lp-xp-nums"><span id="lp-xp-current">0</span> / <span id="lp-xp-total">400</span> XP</div>
+    </div>
+    <div class="lp-xp-track"><div class="lp-xp-fill" id="lp-xp-fill" style="width:0%"></div></div>
+    <div class="lp-badges">
+      <div class="lp-badge" id="badge-0" title="Explorer">🔭</div>
+      <div class="lp-badge" id="badge-1" title="Architect">📐</div>
+      <div class="lp-badge" id="badge-2" title="Builder">🔧</div>
+      <div class="lp-badge" id="badge-3" title="Optimizer">🚀</div>
+    </div>
+  </div>
+
+  <!-- Levels rendered by JS -->
+  <div id="lp-levels-container"></div>
+
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- TAB: BUILD YOUR CASE                        -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="tab-content" id="tab-buyin">
+<div class="container">
+  <div class="header" style="margin-bottom:32px;">
+    <div class="header-badge">✦ Build Your Case</div>
+    <h1>Get the Buy-in You Need</h1>
+    <p>Map your procedure into a detailed blueprint, then use that clarity to pitch stakeholders with specific asks, ROI numbers, and ready-made objection responses.</p>
+  </div>
+
+  <!-- Gap Summary from Readiness -->
+  <div id="byc-gap-summary-section" style="margin-bottom:32px;">
+    <div style="font-size:14px;font-weight:700;margin-bottom:12px;">Your Readiness Gaps</div>
+    <div id="byc-gap-pills" class="byc-gap-summary">
+      <div style="font-size:13px;color:var(--text-muted);">Complete the <a href="#" onclick="switchTab('readiness',document.querySelector('[data-tab=readiness]'));return false;" style="color:var(--accent);">Readiness Check</a> first to see personalised gaps here.</div>
+    </div>
+  </div>
+
+  <!-- Map Your Procedure (practical prework before pitching) -->
+  <div class="byc-section">
+    <div class="byc-section-title">📋 Map Your Procedure First</div>
+    <div class="byc-section-sub">Before you pitch anyone, you need a concrete blueprint. Walk through these four steps for your #1 use case — the output becomes the foundation of every pitch below.</div>
+
+    <div class="byc-pitch-card" onclick="this.classList.toggle('expanded')">
+      <div class="byc-pitch-header">
+        <span style="font-size:18px;">1️⃣</span>
+        <h4>Document the human workflow</h4>
+        <span class="byc-pitch-chevron">▼</span>
+      </div>
+      <div class="byc-pitch-body"><div class="byc-pitch-inner">
+        <p>Sit with an agent and write down <strong>every action they take</strong> for your target query. Be granular:</p>
+        <blockquote>"Agent opens Shopify → searches by email → clicks order → checks status field → copies tracking number → pastes into reply → asks if anything else."</blockquote>
+        <p>Every click and decision matters. This becomes the skeleton of your Procedure.</p>
+      </div></div>
+    </div>
+
+    <div class="byc-pitch-card" onclick="this.classList.toggle('expanded')">
+      <div class="byc-pitch-header">
+        <span style="font-size:18px;">2️⃣</span>
+        <h4>Identify data touchpoints & step types</h4>
+        <span class="byc-pitch-chevron">▼</span>
+      </div>
+      <div class="byc-pitch-body"><div class="byc-pitch-inner">
+        <p>Go through your documented steps and mark every moment the agent <strong>accesses an external system</strong> or <strong>makes a decision</strong>. Tag each step:</p>
+        <table class="lp-table"><tr><th>Human action</th><th>Procedure step type</th></tr>
+        <tr><td>Opens Shopify, searches order</td><td><strong>Data Connector</strong>: GET order by ID</td></tr>
+        <tr><td>Checks if order is within 30 days</td><td><strong>Condition</strong>: code check on order date</td></tr>
+        <tr><td>Decides refund is eligible</td><td><strong>Condition</strong>: natural language or code</td></tr>
+        <tr><td>Processes the refund</td><td><strong>Data Connector</strong>: POST refund action</td></tr>
+        <tr><td>Tells customer it's done</td><td><strong>Instruction</strong>: confirm resolution</td></tr></table>
+        <p>Every Data Connector step is where you'll need an <strong>API endpoint</strong>. Count them — this is what you'll present to engineering.</p>
+      </div></div>
+    </div>
+
+    <div class="byc-pitch-card" onclick="this.classList.toggle('expanded')">
+      <div class="byc-pitch-header">
+        <span style="font-size:18px;">3️⃣</span>
+        <h4>List exact data fields per touchpoint</h4>
+        <span class="byc-pitch-chevron">▼</span>
+      </div>
+      <div class="byc-pitch-body"><div class="byc-pitch-inner">
+        <p>Don't say "we need order data." Say exactly which fields from which system:</p>
+        <blockquote>"We need <em>order_status</em>, <em>tracking_number</em>, <em>delivery_date</em>, and <em>order_total</em> from the Orders API, looked up by <em>order_id</em>."</blockquote>
+        <p><strong>This specificity is what makes your engineering ask a one-day task instead of a multi-sprint project.</strong> Vague asks get deprioritised. Specific asks get done.</p>
+        <p>For each Data Connector, note:</p>
+        <ul>
+          <li>Which system holds the data (Shopify, Stripe, Salesforce, internal DB)</li>
+          <li>The exact fields you need returned</li>
+          <li>The identifier used for lookup (order_id, email, subscription_id)</li>
+          <li>Whether it's <strong>read-only</strong> or <strong>write</strong> (read-only is far easier to get approved)</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="byc-pitch-card" onclick="this.classList.toggle('expanded')">
+      <div class="byc-pitch-header">
+        <span style="font-size:18px;">4️⃣</span>
+        <h4>Convert decisions into explicit rules</h4>
+        <span class="byc-pitch-chevron">▼</span>
+      </div>
+      <div class="byc-pitch-body"><div class="byc-pitch-inner">
+        <p>Every "judgment call" an agent makes needs to become a clear rule:</p>
+        <ul>
+          <li><em>"Refund if reasonable"</em> → <strong>"Refund if order placed within 30 days AND item status is delivered AND amount ≤ $200"</strong></li>
+          <li><em>"Escalate if complex"</em> → <strong>"Handoff if order has more than 3 items OR involves a gift card OR customer has open dispute"</strong></li>
+        </ul>
+        <p>If a decision truly can't be made explicit, that's a <strong>handoff point</strong> — mark it as an Ask Teammate or Handoff step. That's a perfectly valid design choice.</p>
+        <div class="lp-callout success"><strong>The output of this exercise:</strong> A document with numbered steps, each tagged as Instruction / Data Connector / Condition / Handoff, with specific data fields and explicit rules. This IS your Procedure blueprint — and it makes every pitch on this page concrete and credible.</div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- ROI Calculator -->
+  <div id="byc-roi-section"></div>
+
+  <!-- Stakeholder Map -->
+  <div class="byc-section">
+    <div class="byc-section-title">🤝 Stakeholder Map</div>
+    <div class="byc-section-sub">Every successful Procedures rollout needs four roles aligned. Identify yours below.</div>
+
+    <div class="byc-stakeholder">
+      <div class="byc-stakeholder-icon" style="background:var(--accent-bg);border:1px solid var(--accent-border);">🏆</div>
+      <div>
+        <h4>Champion</h4>
+        <div class="role">That's you</div>
+        <p>Owns the initiative day-to-day. Drives the project, removes blockers, and reports progress. You're already here — that's step one done.</p>
+      </div>
+    </div>
+
+    <div class="byc-stakeholder">
+      <div class="byc-stakeholder-icon" style="background:var(--green-bg);border:1px solid var(--green-border);">🎯</div>
+      <div>
+        <h4>Direct Sponsor</h4>
+        <div class="role">Typically: Head of Support / VP CX</div>
+        <p>Allocates priority and budget. They approve time for this project and grant mandate across teams. <strong>Win this person first</strong> — everything else follows.</p>
+      </div>
+    </div>
+
+    <div class="byc-stakeholder">
+      <div class="byc-stakeholder-icon" style="background:var(--blue-bg);border:1px solid var(--blue-border);">🔧</div>
+      <div>
+        <h4>System Owner(s)</h4>
+        <div class="role">Typically: Salesforce Admin / Billing Team Lead / Tool Admin</div>
+        <p>Controls access to the systems your Procedures will read from or write to. You need their approval for API credentials and data access.</p>
+      </div>
+    </div>
+
+    <div class="byc-stakeholder">
+      <div class="byc-stakeholder-icon" style="background:var(--yellow-bg);border:1px solid var(--yellow-border);">⚙️</div>
+      <div>
+        <h4>Technical Lead</h4>
+        <div class="role">Typically: Developer / Engineering Manager / Solutions Architect</div>
+        <p>Sets up Data Connectors, configures API endpoints, manages authentication. For Phase 1 (no integration), this role is optional.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tailored Pitches -->
+  <div class="byc-section">
+    <div class="byc-section-title">📣 Tailored Pitches by Audience</div>
+    <div class="byc-section-sub">Different stakeholders care about different things. Use the right pitch for each conversation.</div>
+
+    <div class="byc-pitch-card" onclick="this.classList.toggle('expanded')">
+      <div class="byc-pitch-header">
+        <span style="font-size:18px;">🎯</span>
+        <h4>Pitch to your Direct Sponsor (Head of Support / CX Leader)</h4>
+        <span class="byc-pitch-chevron">▼</span>
+      </div>
+      <div class="byc-pitch-body"><div class="byc-pitch-inner">
+        <p><strong>Their priority:</strong> CSAT, resolution time, cost per ticket, team capacity.</p>
+        <blockquote>"Right now Fin can answer questions from our help centre. Procedures let it actually <strong>resolve</strong> issues — look up orders, process refunds, verify accounts. The difference is the gap between 'Here's how to check your order' and 'Your order shipped yesterday, here's the tracking link.'"</blockquote>
+        <p><strong>Lead with numbers:</strong></p>
+        <ul>
+          <li>"[X] conversations per month are repetitive queries Fin could resolve end-to-end"</li>
+          <li>"At [Y] minutes average handle time, that's [Z] hours of agent capacity freed up monthly"</li>
+          <li>"Each Fin resolution costs $0.99 vs our blended $[N] per human resolution"</li>
+        </ul>
+        <p><strong>Close with the ask:</strong> "I need [X hours/week] of my time allocated to this for the next 4 weeks, and a 30-minute meeting with [System Owner] to discuss API access."</p>
+      </div></div>
+    </div>
+
+    <div class="byc-pitch-card" onclick="this.classList.toggle('expanded')">
+      <div class="byc-pitch-header">
+        <span style="font-size:18px;">⚙️</span>
+        <h4>Pitch to Engineering / Technical Lead</h4>
+        <span class="byc-pitch-chevron">▼</span>
+      </div>
+      <div class="byc-pitch-body"><div class="byc-pitch-inner">
+        <p><strong>Their priority:</strong> Scope, maintenance burden, security, not getting pulled into a never-ending project.</p>
+        <div class="lp-callout" style="margin-bottom:16px;"><strong>Before this conversation:</strong> Complete the "Map Your Procedure" section above. You'll have exact data fields, systems, and step types — so you walk in with a precise, scoped ask instead of a vague request.</div>
+        <blockquote>"We need one secure REST endpoint. Read-only. Three fields. API key auth. Once it's live, the CX team owns the Procedure configuration — zero ongoing engineering maintenance."</blockquote>
+        <p><strong>What they need to hear:</strong></p>
+        <ul>
+          <li>The ask is <strong>bounded</strong> — your flowchart shows exactly which endpoint, which fields, and whether it's read or write</li>
+          <li>CX owns the configuration after setup — <strong>no ongoing engineering tickets</strong></li>
+          <li>Intercom handles auth, rate limiting, and error handling on the platform side</li>
+          <li>Many platforms (Stripe, Shopify, Salesforce) already have APIs — no custom build needed</li>
+        </ul>
+        <p><strong>If they push back on capacity:</strong> "We can start with Phase 1 (no API needed) and use Ask Teammate as a bridge. When you have a window, the API spec is already written — it's a one-day task."</p>
+      </div></div>
+    </div>
+
+    <div class="byc-pitch-card" onclick="this.classList.toggle('expanded')">
+      <div class="byc-pitch-header">
+        <span style="font-size:18px;">💰</span>
+        <h4>Pitch to Finance / C-Suite</h4>
+        <span class="byc-pitch-chevron">▼</span>
+      </div>
+      <div class="byc-pitch-body"><div class="byc-pitch-inner">
+        <p><strong>Their priority:</strong> ROI, cost efficiency, scalability without headcount growth.</p>
+        <blockquote>"We can increase resolution capacity by [X]% without hiring, reducing cost per resolution from $[N] to under $1 for automated queries. This lets us absorb volume growth without scaling headcount."</blockquote>
+        <p><strong>Frame it as:</strong></p>
+        <ul>
+          <li><strong>Cost avoidance</strong> — "We won't need to hire [N] additional agents this year"</li>
+          <li><strong>Margin improvement</strong> — "Cost per resolution drops from $[X] to $[Y] blended"</li>
+          <li><strong>Scalability</strong> — "Procedures scale to any volume without incremental cost"</li>
+          <li><strong>Speed</strong> — "Customers get instant resolution, 24/7, in any language"</li>
+        </ul>
+        <p>Use the ROI Calculator above to generate specific numbers for your business case.</p>
+      </div></div>
+    </div>
+
+    <div class="byc-pitch-card" onclick="this.classList.toggle('expanded')">
+      <div class="byc-pitch-header">
+        <span style="font-size:18px;">🔧</span>
+        <h4>Pitch to System Owners (Salesforce Admin, Billing Team, etc.)</h4>
+        <span class="byc-pitch-chevron">▼</span>
+      </div>
+      <div class="byc-pitch-body"><div class="byc-pitch-inner">
+        <p><strong>Their priority:</strong> Data security, access control, not breaking production systems.</p>
+        <blockquote>"We need read-only API access to [specific fields]. Fin uses the Data Connector framework — all requests go through Intercom's infrastructure with authentication, logging, and rate limiting built in."</blockquote>
+        <p><strong>Address their concerns directly:</strong></p>
+        <ul>
+          <li><strong>Security:</strong> "Data Connectors use standard API authentication (API keys, OAuth). We can scope access to read-only for specific fields."</li>
+          <li><strong>Control:</strong> "You define what's exposed. We only need [list exact fields]. Nothing else is accessible."</li>
+          <li><strong>Monitoring:</strong> "Intercom provides health dashboards showing success rate, response size, and error rates for every connector."</li>
+          <li><strong>Reversibility:</strong> "We can pause or revoke a connector at any time without affecting other systems."</li>
+        </ul>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- Objection Handling -->
+  <div class="byc-section">
+    <div class="byc-section-title">🛡️ Objection Handling</div>
+    <div class="byc-section-sub">The most common pushback you'll hear, and how to respond.</div>
+
+    <div class="byc-objection">
+      <div class="byc-objection-q">⚡ "We don't have engineering capacity right now."</div>
+      <div class="byc-objection-a">Start with <strong>Phase 1 — no engineering needed</strong>. Build Procedures using your existing knowledge base for FAQ automation, troubleshooting flows, and triage routing. Use <strong>Ask Teammate</strong> as a bridge for data lookups. When engineering capacity opens, you'll have a validated use case and a one-sentence API spec ready to go.</div>
+    </div>
+
+    <div class="byc-objection">
+      <div class="byc-objection-q">⚡ "It's not on this quarter's roadmap."</div>
+      <div class="byc-objection-a">Use this quarter to <strong>prepare</strong>: document processes, map data fields, validate use cases via the Recommendations dashboard, and run Phase 1. When the next planning cycle arrives, you'll have <strong>results from Phase 1</strong> and a scoped, low-risk ask for Phase 2.</div>
+    </div>
+
+    <div class="byc-objection">
+      <div class="byc-objection-q">⚡ "What if Fin makes mistakes with customer data?"</div>
+      <div class="byc-objection-a"><strong>Procedures are deterministic, not generative.</strong> Fin follows your exact steps — it doesn't improvise. Code conditions use Python expressions (True/False), not AI interpretation. You can test everything with Simulations (no live customer impact) before publishing. Plus, every Procedure has version history and a pause button.</div>
+    </div>
+
+    <div class="byc-objection">
+      <div class="byc-objection-q">⚡ "Our processes are too complex for automation."</div>
+      <div class="byc-objection-a">You don't automate your most complex process first. <strong>Pick the narrowest, most repetitive query</strong> — one system, one lookup, clear rules. Prove value there. Complex processes can be partially automated: Fin handles the first 80% (data collection, verification, lookup) and hands off the judgment call to a human.</div>
+    </div>
+
+    <div class="byc-objection">
+      <div class="byc-objection-q">⚡ "We tried automation before and it hurt CSAT."</div>
+      <div class="byc-objection-a">Previous automation likely used rigid, menu-driven flows. <strong>Fin Procedures are conversational</strong> — customers speak naturally, Fin adapts dynamically. There's no "Press 1 for X". Test this claim: run Simulations, then use Preview mode with a small audience segment before going broad. Monitor CSAT by procedure.</div>
+    </div>
+
+    <div class="byc-objection">
+      <div class="byc-objection-q">⚡ "Our team is worried about job security."</div>
+      <div class="byc-objection-a">Procedures handle <strong>repetitive, low-skill queries</strong> — the work agents find least rewarding. This <strong>frees agents for higher-value work</strong>: complex problem-solving, relationship building, technical troubleshooting. Frame it as: "This takes away the boring work and gives you time for the work that actually matters."</div>
+    </div>
+  </div>
+
+  <!-- Implementation Timeline -->
+  <div class="byc-section">
+    <div class="byc-section-title">📅 Implementation Roadmap</div>
+    <div class="byc-section-sub">A realistic 6-week timeline from "interested" to "live and measuring results." Your Intercom CSM can support you at every stage — lean on them for best practices, use case validation, and hands-on guidance during build and launch.</div>
+
+    <div class="byc-timeline">
+      <div class="byc-timeline-item">
+        <div class="byc-timeline-dot"></div>
+        <h4>Week 1: Assess & Learn</h4>
+        <p>Complete the Readiness Check. Map your use case into a detailed flowchart with exact data fields, systems, and decision rules. Identify which API endpoints you'll need. Your Intercom CSM can help you validate candidates and prioritise based on what they've seen work for similar teams.</p>
+      </div>
+      <div class="byc-timeline-item">
+        <div class="byc-timeline-dot" style="background:var(--blue);"></div>
+        <h4>Week 2: Map & Document</h4>
+        <p>Shadow agents. Document every step of your #1 use case — exact fields per step, which system holds them, read vs. write. Convert judgment calls into explicit rules. This produces your Procedure blueprint and a precise API spec for engineering.</p>
+      </div>
+      <div class="byc-timeline-item">
+        <div class="byc-timeline-dot" style="background:var(--accent);"></div>
+        <h4>Week 3: Build Your First Procedure</h4>
+        <p>Build the Procedure in Intercom using your blueprint. Configure triggers, add Instruction and Condition steps, set up Data Connectors. Your Intercom CSM can review your setup and share common patterns from other customers.</p>
+      </div>
+      <div class="byc-timeline-item">
+        <div class="byc-timeline-dot" style="background:var(--yellow);"></div>
+        <h4>Week 4: Test & Refine</h4>
+        <p>Run Simulations for happy path, error path, and edge cases. Use AI Review to catch issues. Preview with a small audience segment. Fix gaps and iterate — your Intercom CSM can help troubleshoot common issues.</p>
+      </div>
+      <div class="byc-timeline-item">
+        <div class="byc-timeline-dot" style="background:var(--green);"></div>
+        <h4>Week 5: Launch</h4>
+        <p>Set live with full confidence. Monitor metrics from day one: triggered, resolved, escalated, failed. Share early results with your sponsor to validate the investment.</p>
+      </div>
+      <div class="byc-timeline-item">
+        <div class="byc-timeline-dot" style="background:var(--green);"></div>
+        <h4>Week 6: Monitor & Iterate</h4>
+        <p>Investigate failures and escalation patterns. Optimise trigger descriptions, add missing conditions, refine instructions based on real conversations. Use results to build the case for your next Procedure — your Intercom CSM can help you plan the expansion.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pre-Meeting Checklist -->
+  <div class="byc-section">
+    <div class="byc-section-title">✅ Pre-Meeting Checklist</div>
+    <div class="byc-section-sub">Before your pitch meeting, make sure you have these ready. Click to track your progress.</div>
+    <ul class="byc-checklist" id="byc-checklist">
+      <li><div class="check" onclick="toggleBYCCheck(this)"></div><div>Top 3 use case candidates with monthly volume data</div></li>
+      <li><div class="check" onclick="toggleBYCCheck(this)"></div><div>ROI calculation showing monthly/annual savings</div></li>
+      <li><div class="check" onclick="toggleBYCCheck(this)"></div><div>Process documentation for your #1 candidate (step-by-step)</div></li>
+      <li><div class="check" onclick="toggleBYCCheck(this)"></div><div>List of specific API fields needed per step</div></li>
+      <li><div class="check" onclick="toggleBYCCheck(this)"></div><div>Stakeholder names for Champion, Sponsor, System Owner, Tech Lead</div></li>
+      <li><div class="check" onclick="toggleBYCCheck(this)"></div><div>One-line ask: what you need from this meeting (time, access, approval)</div></li>
+      <li><div class="check" onclick="toggleBYCCheck(this)"></div><div>Objection responses prepared for likely pushback</div></li>
+    </ul>
+  </div>
+
+  <!-- CTA to Learning Path -->
+  <div class="next-steps-cta" style="margin-top:32px;">
+    <h3>Got buy-in? Time to build.</h3>
+    <p>The Learning Path walks you through writing instructions, connecting APIs, testing with Simulations, and optimising performance.</p>
+    <a href="#" onclick="switchTab('learning',document.querySelector('[data-tab=learning]'));window.scrollTo(0,0);return false;" class="cta-link">Start Learning Path →</a>
+  </div>
+
+</div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+//  THEME & TABS
+// ═══════════════════════════════════════════
+function toggleTheme() {
+  const html = document.documentElement;
+  const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+  html.setAttribute('data-theme', next);
+  document.getElementById('theme-light').classList.toggle('active', next === 'light');
+  document.getElementById('theme-dark').classList.toggle('active', next === 'dark');
+  localStorage.setItem('procedures-hub-theme', next);
+}
+(function() {
+  const saved = localStorage.getItem('procedures-hub-theme');
+  if (saved === 'dark') { document.documentElement.setAttribute('data-theme','dark'); document.getElementById('theme-light').classList.remove('active'); document.getElementById('theme-dark').classList.add('active'); }
+})();
+
+let tabsUnlocked = false;
+function switchTab(tabId, btn) {
+  if (!tabsUnlocked && (tabId === 'buyin' || tabId === 'learning')) return;
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tabId).classList.add('active');
+  btn.classList.add('active');
+}
+function unlockTabs() {
+  tabsUnlocked = true;
+  const buyinBtn = document.getElementById('tab-btn-buyin');
+  const learningBtn = document.getElementById('tab-btn-learning');
+  if (buyinBtn) { buyinBtn.classList.remove('disabled'); const lock = document.getElementById('buyin-lock'); if (lock) lock.remove(); }
+  if (learningBtn) { learningBtn.classList.remove('disabled'); const lock = document.getElementById('learning-lock'); if (lock) lock.remove(); }
+}
+
+// ═══════════════════════════════════════════
+//  READINESS CHECK (unchanged logic)
+// ═══════════════════════════════════════════
+const QUESTIONS=[{dimension:0,dimName:'Use Case Clarity',dimIcon:'🎯',dimClass:'usecase',number:'Question 1 of 12',text:'Can you identify repetitive, multi-step customer queries that require action — not just information?',helper:'Procedures shine for queries that need data lookups and actions (e.g. processing a refund, checking an order, verifying an account) — not simple FAQ questions Fin already answers from your help centre.',options:[{text:"Yes — I have a prioritised list of 3+ specific query types with volume data",score:3},{text:"Somewhat — I know a couple of candidates but haven't documented them yet",score:2},{text:"Vaguely — I know we have repetitive queries but haven't pinpointed which ones",score:1},{text:"No — I'm not sure what Fin Procedures would automate for us",score:0}]},{dimension:0,number:'Question 2 of 12',text:'How well do your candidate use cases meet the ideal Procedure criteria?',helper:'The best candidates are high-volume, follow consistent steps, don\'t require human judgment, and have clear success metrics.',options:[{text:"Strong fit — high volume, consistent steps, no judgment calls, measurable",score:3},{text:"Decent fit — they're repetitive but some edge cases need human judgment",score:2},{text:"Partial fit — they're frequent but the process varies a lot case-by-case",score:1},{text:"Not assessed — I haven't evaluated my use cases against these criteria",score:0}]},{dimension:0,number:'Question 3 of 12',text:'Have you estimated the impact of automating your target use cases?',helper:'Impact could include conversation volume deflected, time saved per resolution, or CSAT improvement potential.',options:[{text:"Yes — I have volume data and projected resolution rate improvements",score:3},{text:"Roughly — I know the query volume but haven't projected specific impact",score:2},{text:"Anecdotally — my team says these queries take a lot of time",score:1},{text:"No — I haven't quantified the potential impact yet",score:0}]},{dimension:1,dimName:'Process Readiness',dimIcon:'🔄',dimClass:'process',number:'Question 4 of 12',text:'Have you mapped out the step-by-step process for your target procedure?',helper:'This means documenting exactly what a human agent does today: what they check, what systems they access, what decisions they make.',options:[{text:"Fully — I've documented every step, decision point, and data field needed",score:3},{text:"Partially — I have the general flow but haven't documented every detail",score:2},{text:"In my head — the team knows the process but it's not written down",score:1},{text:"Not yet — I haven't mapped any processes",score:0}]},{dimension:1,number:'Question 5 of 12',text:'Do you know exactly which data fields Fin would need at each step?',helper:'For example: a refund procedure might need order_id, order_status, refund_amount, and payment_method.',options:[{text:"Yes — I have a list of specific fields per step and which system holds them",score:3},{text:"Mostly — I know the data needed but haven't mapped it to specific systems",score:2},{text:"Vaguely — I know Fin will need data but haven't specified fields",score:1},{text:"No — I haven't thought about the data requirements",score:0}]},{dimension:1,number:'Question 6 of 12',text:'Are the relevant policies and rules documented and up to date?',helper:'For example: refund policies, escalation rules, warranty terms, etc.',options:[{text:"Yes — policies are documented, current, and accessible",score:3},{text:"Mostly — documented but some may be outdated or incomplete",score:2},{text:"Partially — some in documents, some tribal knowledge",score:1},{text:"No — policies are mostly undocumented or out of date",score:0}]},{dimension:2,dimName:'Technical Resources',dimIcon:'⚙️',dimClass:'technical',number:'Question 7 of 12',text:'Do you have API endpoints available for the systems Fin would need to access?',helper:'Data Connectors require REST API endpoints. Some platforms (Stripe, Shopify, Salesforce) have well-documented APIs already.',options:[{text:"Yes — the APIs exist, are documented, and we have access credentials",score:3},{text:"Partially — APIs exist but I'm not sure about documentation or access",score:2},{text:"I think so — we have the systems but I haven't checked API availability",score:1},{text:"No — our systems don't have APIs, or I have no idea",score:0}]},{dimension:2,number:'Question 8 of 12',text:'Do you have access to technical resources (developer, admin) who could help set up Data Connectors?',helper:'Someone will need to configure API endpoints, authentication, and field mappings.',options:[{text:"Yes — I have a developer/admin who's aware and available",score:3},{text:"Yes, but busy — I know who to ask but they have competing priorities",score:2},{text:"Uncertain — there's an engineering team but I haven't approached them",score:1},{text:"No — I don't have access to technical resources",score:0}]},{dimension:2,number:'Question 9 of 12',text:'Would your first procedure need read-only access or write actions?',helper:'Read-only = looking up data. Write = taking actions (processing refunds, updating records).',options:[{text:"Read-only — just looking up information from our systems",score:3},{text:"Mostly read — one or two simple write actions",score:2},{text:"Write-heavy — the procedure needs to perform actions in our systems",score:1},{text:"Not sure — I haven't thought about read vs. write requirements",score:0}]},{dimension:3,dimName:'Organisational Buy-in',dimIcon:'🤝',dimClass:'org',number:'Question 10 of 12',text:'Do you know who owns the systems your procedure would need to access?',helper:'System owners might be Salesforce admins, billing team leads, engineering managers.',options:[{text:"Yes — I know the system owners and have a working relationship with them",score:3},{text:"I know who they are but haven't spoken to them about this yet",score:2},{text:"I could find out — I know the teams but not the specific owners",score:1},{text:"No idea — I don't know who manages the relevant systems",score:0}]},{dimension:3,number:'Question 11 of 12',text:'Does your leadership (Head of Support/CX) support investing in Procedure automation?',helper:'A direct sponsor who approves priority and grants mandate makes adoption significantly easier.',options:[{text:"Yes — they're actively championing this and have allocated time for it",score:3},{text:"Supportive — they think it's a good idea but it's not a top priority yet",score:2},{text:"Open — they'd listen to a compelling case but I haven't pitched it",score:1},{text:"Unclear or resistant — leadership hasn't shown interest in this area",score:0}]},{dimension:3,number:'Question 12 of 12',text:'Have you identified and aligned the key stakeholders needed for Procedures?',helper:'Typically: a Champion (you), a Direct Sponsor (CX leader), System Owners, and a Technical Lead.',options:[{text:"Yes — all stakeholders are identified, aware, and aligned on next steps",score:3},{text:"Partially — I know who they are but haven't aligned everyone yet",score:2},{text:"Just starting — I've identified some stakeholders but haven't reached out",score:1},{text:"No — I haven't done stakeholder mapping for this initiative",score:0}]}];
+const DIMENSION_NAMES=['Use Case Clarity','Process Readiness','Technical Resources','Organisational Buy-in'];
+const DIMENSION_ICONS=['🎯','🔄','⚙️','🤝'];
+const DIMENSION_CLASSES=['usecase','process','technical','org'];
+let currentQ=0, answers=new Array(12).fill(-1);
+
+function startQuiz(){document.getElementById('header-section').style.display='none';document.getElementById('quiz-wrapper').style.display='block';renderQuestion();}
+function renderQuestion(){const q=QUESTIONS[currentQ];const c=document.getElementById('questions-container');let sd=currentQ===0||QUESTIONS[currentQ].dimension!==QUESTIONS[currentQ-1].dimension;let h='<div class="quiz-section active fade-in">';if(sd)h+=`<div class="dimension-header"><div class="dimension-icon ${q.dimClass||DIMENSION_CLASSES[q.dimension]}">${q.dimIcon||DIMENSION_ICONS[q.dimension]}</div><div><div class="dimension-title">${q.dimName||DIMENSION_NAMES[q.dimension]}</div><div class="dimension-subtitle">Dimension ${q.dimension+1} of 4</div></div></div>`;h+=`<div class="question-card ${answers[currentQ]>=0?'answered':''}"><div class="question-number">${q.number}</div><div class="question-text">${q.text}</div><div class="question-helper">${q.helper}</div><div class="options">`;q.options.forEach((o,i)=>{h+=`<div class="option ${answers[currentQ]===i?'selected':''}" onclick="selectOption(${i})"><div class="option-radio"></div><span>${o.text}</span></div>`;});h+='</div></div></div>';c.innerHTML=h;document.getElementById('progress-fill').style.width=((currentQ+1)/12*100)+'%';document.getElementById('progress-step').textContent=`${currentQ+1} / 12`;document.getElementById('progress-dimension').textContent=DIMENSION_NAMES[q.dimension];document.getElementById('btn-back').style.display=currentQ>0?'block':'none';document.getElementById('btn-next').disabled=answers[currentQ]<0;document.getElementById('btn-next').textContent=currentQ===11?'See Results →':'Next →';}
+function selectOption(i){answers[currentQ]=i;document.querySelectorAll('.option').forEach((e,x)=>e.classList.toggle('selected',x===i));document.querySelector('.question-card').classList.add('answered');document.getElementById('btn-next').disabled=false;}
+function goNext(){if(answers[currentQ]<0)return;if(currentQ<11){currentQ++;renderQuestion();}else showResults();}
+function goBack(){if(currentQ>0){currentQ--;renderQuestion();}}
+function getDimScore(d){let t=0;for(let i=d*3;i<d*3+3;i++)t+=QUESTIONS[i].options[answers[i]].score;return t;}
+function getScoreLevel(s){return s>=7?'high':s>=4?'mid':'low';}
+function getScoreLabel(l){return{high:'Ready',mid:'Getting There',low:'Needs Work'}[l];}
+function getScoreColor(l){return{high:'var(--green)',mid:'var(--yellow)',low:'var(--red)'}[l];}
+
+function buildActionPlan(dim,score,level){const ai=[dim*3,dim*3+1,dim*3+2];const qs=ai.map(i=>QUESTIONS[i].options[answers[i]].score);if(level==='high')return buildHighPlan(dim);if(level==='mid')return buildMidPlan(dim,qs);return buildLowPlan(dim,qs);}
+function buildHighPlan(d){return[`<div class="good-news"><span style="flex-shrink:0">✓</span><p><strong>You're in great shape.</strong> You've identified strong use cases with volume data. Lead with your numbers when pitching internally.</p></div><div class="phase-rec"><div class="phase-num">→</div><div><h4>Recommended Next Step</h4><p>Use the <strong>Recommendations dashboard</strong> (Fin AI Agent → Analyze → Recommendations) to validate candidates. Filter by "Customer data gaps" and "Action gaps."</p></div></div>`,`<div class="good-news"><span style="flex-shrink:0">✓</span><p><strong>Your process documentation is solid.</strong> You can <strong>test your procedure logic now</strong> using Simulations with example JSON — no live API needed.</p></div>`,`<div class="good-news"><span style="flex-shrink:0">✓</span><p><strong>Technical foundations in place.</strong> Teams with well-documented APIs have gotten read-only connectors running in under an hour. Go straight to building.</p></div>`,`<div class="good-news"><span style="flex-shrink:0">✓</span><p><strong>Strong organisational alignment.</strong> Set up a kickoff meeting with your Champion, System Owner, and Technical Lead.</p></div>`][d];}
+function buildMidPlan(d,qs){const plans=[()=>{let h='<div class="action-plan-title">Your Action Plan</div>';if(qs[0]<=1)h+=`<div class="action-step"><div class="action-step-num">1</div><div><h4>Identify your top candidates</h4><p>Pull your <strong>most common conversation topics</strong> from Intercom reporting. Look for high-volume, consistent-step queries.</p></div></div>`;if(qs[1]<=1)h+=`<div class="action-step"><div class="action-step-num">${qs[0]<=1?'2':'1'}</div><div><h4>Score candidates against criteria</h4><p>Rate each on: <strong>Volume, Repeatability, API availability, System ownership, Measurability</strong>. Pick the highest scorer.</p></div></div>`;if(qs[2]<=1)h+=`<div class="action-step"><div class="action-step-num">${(qs[0]<=1?1:0)+(qs[1]<=1?1:0)+1}</div><div><h4>Quantify the impact</h4><p>Pull conversation volume, average handle time, and estimate resolution rate. Example: "800 queries/month × 4 min = 37 hours saved at 70% automation."</p></div></div>`;h+=`<div class="stakeholder-tip"><span class="stakeholder-tip-icon">💡</span><p><strong>Pro tip:</strong> Filter Recommendations by "Customer data gaps" — these are pre-validated Procedure candidates with real evidence.</p></div>`;return h;},()=>{let h='<div class="action-plan-title">Your Action Plan</div>';if(qs[0]<=1)h+=`<div class="action-step"><div class="action-step-num">1</div><div><h4>Shadow agents and document the process</h4><p>Write down <strong>every step</strong> for your target query in plain language. Be specific.</p></div></div>`;if(qs[1]<=1)h+=`<div class="action-step"><div class="action-step-num">${qs[0]<=1?'2':'1'}</div><div><h4>Map data fields to systems</h4><p>For each data access step, write the <strong>exact fields</strong> and <strong>which system</strong> holds them.</p></div></div>`;if(qs[2]<=1)h+=`<div class="action-step"><div class="action-step-num">${(qs[0]<=1?1:0)+(qs[1]<=1?1:0)+1}</div><div><h4>Document policies as explicit rules</h4><p>Convert "use judgment" into exact criteria: "Refund if ordered within 30 days AND item unopened AND amount under $200."</p></div></div>`;return h;},()=>{let h='<div class="action-plan-title">Your Action Plan</div>';if(qs[0]<=1)h+=`<div class="action-step"><div class="action-step-num">1</div><div><h4>Audit API availability</h4><p>Many platforms (Stripe, Shopify, Salesforce) have <strong>well-documented public APIs</strong>. Check before assuming you need engineering.</p></div></div>`;if(qs[1]<=1)h+=`<div class="action-step"><div class="action-step-num">${qs[0]<=1?'2':'1'}</div><div><h4>Build a precise engineering request</h4><p>"We need a GET endpoint returning order_status, tracking_number, delivery_date for a given order_id. Read-only. API key auth."</p></div></div>`;h+=`<div class="objection-card"><div class="objection-label">Common Objection</div><div class="objection-q">"We don't have engineering capacity."</div><div class="objection-a">Use Simulations with example JSON now. Use <strong>Ask Teammate</strong> as a bridge. When capacity opens, you have a validated, one-sentence ask.</div></div>`;return h;},()=>{let h='<div class="action-plan-title">Your Action Plan</div>';if(qs[0]<=1)h+=`<div class="action-step"><div class="action-step-num">1</div><div><h4>Map your stakeholders</h4><p>Four roles: <strong>Champion</strong> (you), <strong>Direct Sponsor</strong> (Head of CX), <strong>System Owner</strong> (tool admin), <strong>Technical Lead</strong> (developer).</p></div></div>`;if(qs[1]<=1)h+=`<div class="action-step"><div class="action-step-num">${qs[0]<=1?'2':'1'}</div><div><h4>Build the case for your sponsor</h4><p>"Fin currently answers questions — Procedures let it <strong>resolve</strong> them." Tie to CSAT, handle time, cost per resolution.</p></div></div>`;h+=`<div class="objection-card"><div class="objection-label">Common Objection</div><div class="objection-q">"It's not on this quarter's roadmap."</div><div class="objection-a">Use this quarter to document, validate via Simulations, and gather Phase 1 results. When capacity opens, you have a scoped ask ready to go.</div></div>`;return h;}];return typeof plans[d]==='function'?plans[d]():plans[d];}
+function buildLowPlan(d,qs){const plans=[()=>`<div class="action-plan-title">Your Action Plan — Start Here</div><div class="action-step"><div class="action-step-num">1</div><div><h4>Start with data</h4><p>Pull your <strong>top 10 conversation topics</strong> by volume from Intercom reporting.</p></div></div><div class="action-step"><div class="action-step-num">2</div><div><h4>Use the Recommendations dashboard</h4><p>Filter by "Customer data gaps" and "Action gaps" for pre-validated Procedure candidates.</p></div></div><div class="action-step"><div class="action-step-num">3</div><div><h4>Pick ONE narrow candidate</h4><p>Choose the simplest, most repetitive query type from a single system with minimal fields.</p></div></div><div class="phase-rec"><div class="phase-num">1</div><div><h4>Start with Phase 1</h4><p>No APIs needed. Build FAQ automation, troubleshooting guides, and routing logic first.</p></div></div>`,()=>`<div class="action-plan-title">Your Action Plan — Start Here</div><div class="action-step"><div class="action-step-num">1</div><div><h4>Shadow your support team</h4><p>Watch an agent handle your target query. Write down <strong>every step</strong> in plain language.</p></div></div><div class="action-step"><div class="action-step-num">2</div><div><h4>Identify data touchpoints</h4><p>Highlight every moment the agent accesses external data. Note: system, fields, read or write.</p></div></div><div class="action-step"><div class="action-step-num">3</div><div><h4>Write rules, not vibes</h4><p>Convert decisions into explicit criteria. If a rule can't be explicit, that step stays human.</p></div></div>`,()=>`<div class="action-plan-title">Your Action Plan — Start Here</div><div class="action-step"><div class="action-step-num">1</div><div><h4>Start without engineering</h4><p>Phase 1 needs no integration. Use <strong>Ask Teammate</strong> as a bridge for system lookups.</p></div></div><div class="action-step"><div class="action-step-num">2</div><div><h4>Audit existing APIs</h4><p>Check if your platforms already have documented REST APIs.</p></div></div><div class="action-step"><div class="action-step-num">3</div><div><h4>Build a one-liner engineering request</h4><p>"GET endpoint, 3 specific fields, one identifier, API key auth, read-only."</p></div></div><div class="phase-rec"><div class="phase-num">1</div><div><h4>Start with Phase 1</h4><p>Build knowledge-based procedures first. Demonstrate results, then make the case for Phase 2.</p></div></div>`,()=>`<div class="action-plan-title">Your Action Plan — Start Here</div><div class="action-step"><div class="action-step-num">1</div><div><h4>Map four key stakeholders</h4><p>Champion (you), Direct Sponsor (Head of CX), System Owner (tool admin), Technical Lead (developer).</p></div></div><div class="action-step"><div class="action-step-num">2</div><div><h4>Win your sponsor first</h4><p>Pitch: "Fin answers questions. Procedures let it <strong>resolve</strong> them." Bring volume + handle time data.</p></div></div><div class="action-step"><div class="action-step-num">3</div><div><h4>Tailor pitches by audience</h4><p>Engineering: "One secure endpoint, then CX owns it." Execs: "Direct contribution to metrics you're already tracked on."</p></div></div>`];return typeof plans[d]==='function'?plans[d]():plans[d];}
+
+function buildROICalculator(){return`<div class="roi-calculator" id="roi-calc"><div class="roi-title">📊 ROI Calculator</div><div class="roi-subtitle">Estimate savings with outcome-based pricing — you pay $0.99 per Fin resolution, not per conversation.</div><div class="roi-inputs"><div class="roi-field"><label>Monthly volume of this query type</label><div class="field-helper">Conversations per month for the use case you'd automate</div><div class="roi-input-row"><input type="number" id="roi-volume" placeholder="e.g. 500" min="0" oninput="calcROI()"><span class="suffix">conversations / month</span></div></div><div class="roi-field"><label>Current cost per resolution</label><div class="field-helper">Blended cost today (agent salary + overhead ÷ resolutions). Industry avg: $5–$15.</div><div class="roi-input-row"><span class="prefix">$</span><input type="number" id="roi-cost" placeholder="e.g. 8" min="0" step="0.5" oninput="calcROI()"><span class="suffix">per resolution</span></div></div><div class="roi-field"><label>Expected Fin automation rate</label><div class="field-helper">Conservative: 50%. Strong fit: 70–80%.</div><div class="roi-slider-row"><input type="range" id="roi-rate" min="20" max="95" value="65" oninput="calcROI()"><span class="roi-slider-value" id="roi-rate-display">65%</span></div></div></div><div class="roi-results" id="roi-results"><div class="roi-grid"><div class="roi-stat"><div class="roi-stat-label">Current Monthly Cost</div><div class="roi-stat-value cost" id="roi-current-cost">—</div><div class="roi-stat-sub" id="roi-current-sub"></div></div><div class="roi-stat"><div class="roi-stat-label">Fin Monthly Cost</div><div class="roi-stat-value fin" id="roi-fin-cost">—</div><div class="roi-stat-sub" id="roi-fin-sub"></div></div><div class="roi-stat"><div class="roi-stat-label">Monthly Savings</div><div class="roi-stat-value savings" id="roi-monthly-savings">—</div></div><div class="roi-stat"><div class="roi-stat-label">Annual Savings</div><div class="roi-stat-value savings" id="roi-annual-savings">—</div></div></div><div class="roi-highlight"><div class="roi-highlight-label">Cost Reduction</div><div class="roi-highlight-value" id="roi-pct">—</div><div class="roi-highlight-sub" id="roi-highlight-sub"></div></div><div class="roi-note"><strong>How it works:</strong> Fin charges <strong>$0.99 per resolution</strong>. Queries Fin can't resolve go to your team at no Fin cost.</div></div></div>`;}
+function calcROI(){const v=parseFloat(document.getElementById('roi-volume').value)||0;const c=parseFloat(document.getElementById('roi-cost').value)||0;const r=parseInt(document.getElementById('roi-rate').value);document.getElementById('roi-rate-display').textContent=r+'%';const el=document.getElementById('roi-results');if(v<=0||c<=0){el.classList.remove('visible');return;}el.classList.add('visible');const fr=Math.round(v*r/100),hr=v-fr,ct=v*c,fc=fr*0.99,hc=hr*c,nt=fc+hc,s=ct-nt,as=s*12,p=Math.round(s/ct*100);const f=n=>n>=1000?'$'+n.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:0}):'$'+n.toFixed(2);document.getElementById('roi-current-cost').textContent=f(ct);document.getElementById('roi-current-sub').textContent=`${v.toLocaleString()} × $${c.toFixed(2)}`;document.getElementById('roi-fin-cost').textContent=f(nt);document.getElementById('roi-fin-sub').textContent=`${fr.toLocaleString()} Fin × $0.99 + ${hr.toLocaleString()} human × $${c.toFixed(2)}`;document.getElementById('roi-monthly-savings').textContent=f(s);document.getElementById('roi-annual-savings').textContent=f(as);document.getElementById('roi-pct').textContent=p+'%';document.getElementById('roi-highlight-sub').textContent=`from $${c.toFixed(2)} to $${(nt/v).toFixed(2)} blended per query`;}
+
+function showResults(){document.getElementById('quiz-wrapper').style.display='none';const ds=[0,1,2,3].map(d=>getDimScore(d));const ts=ds.reduce((a,b)=>a+b,0);const pct=Math.round(ts/36*100);let ol,olb,os;if(pct>=75){ol='high';olb='Ready to Build';os='You have strong foundations across all dimensions. Move directly to building your first Procedure.';}else if(pct>=45){ol='mid';olb='Almost There';os='Solid in some areas, gaps in others. The action plans below will help — some addressable this week.';}else{ol='low';olb='Foundation Building';os='You\'re early in the journey. Start with Phase 1 Procedures while building towards Phase 2.';}const circ=2*Math.PI*65,off=circ-(pct/100)*circ;let h=`<div class="fade-in"><div class="overall-score"><div class="score-ring"><svg viewBox="0 0 160 160"><circle class="score-ring-bg" cx="80" cy="80" r="65"/><circle class="score-ring-fill" cx="80" cy="80" r="65" stroke="${getScoreColor(ol)}" stroke-dasharray="${circ}" stroke-dashoffset="${circ}" id="score-ring-animated"/></svg><div class="score-value">${pct}<span class="score-suffix">%</span></div></div><div class="readiness-label">${olb}</div><div class="readiness-summary">${os}</div></div>`;for(let d=0;d<4;d++){const lv=getScoreLevel(ds[d]),lb=getScoreLabel(lv),ap=buildActionPlan(d,ds[d],lv),ex=lv!=='high';h+=`<div class="dimension-result ${ex?'expanded':''}" onclick="this.classList.toggle('expanded')"><div class="dimension-result-header"><div class="dim-score-badge ${lv}">${ds[d]}/9</div><div class="dim-info"><h3>${DIMENSION_ICONS[d]}  ${DIMENSION_NAMES[d]}</h3><div class="dim-status ${lv}">${lb}</div></div><div class="dim-chevron">▼</div></div><div class="dim-detail"><div class="dim-detail-inner">${ap}</div></div></div>`;}const ts2=ds[2];let rp,rpd;if(ts2>=7){rp='Phase 2 or 3';rpd='Start with a read-only connector, prove value, then progress to write actions.';}else if(ts2>=4){rp='Phase 1 → 2';rpd='Start with knowledge-based Procedures while preparing technical resources.';}else{rp='Phase 1';rpd='Begin with existing knowledge base. Build results and the case for integration.';}h+=`<div style="margin-top:32px;padding:24px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);"><div style="font-size:14px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:12px;">Recommended Starting Phase</div><div class="phase-rec" style="margin-top:0;"><div class="phase-num">${rp.charAt(rp.length-1)}</div><div><h4>${rp}</h4><p>${rpd}</p></div></div></div>`;h+=buildROICalculator();h+=`<div style="text-align:center;margin-top:32px;padding:24px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);"><div style="font-size:14px;font-weight:700;margin-bottom:8px;">📤 Share your results</div><div style="font-size:13px;color:var(--text-muted);margin-bottom:16px;line-height:1.5;">Send your readiness scores to your Intercom CSM so they can help you build a tailored action plan.</div><button class="btn btn-primary" onclick="openShareModal()" style="padding:12px 28px;">Share Results with Your CSM</button></div>`;h+=`<div class="next-steps-cta"><h3>Next: map your procedure and build your case</h3><p>Map your use case into a detailed flowchart, then use tailored pitches and ROI numbers to get the buy-in you need.</p><a href="#" onclick="switchTab('buyin',document.querySelector('[data-tab=buyin]'));window.scrollTo(0,0);return false;" class="cta-link">Build Your Case →</a><br><span class="restart-link" onclick="restart()">Retake the assessment</span></div></div>`;const ct=document.getElementById('results-container');ct.innerHTML=h;ct.classList.add('visible');setTimeout(()=>{document.getElementById('score-ring-animated').style.strokeDashoffset=off;},100);}
+function restart(){answers=new Array(12).fill(-1);currentQ=0;document.getElementById('results-container').classList.remove('visible');document.getElementById('results-container').innerHTML='';document.getElementById('header-section').style.display='block';window.scrollTo(0,0);lockTabs();}
+function lockTabs(){tabsUnlocked=false;const b=document.getElementById('tab-btn-buyin'),l=document.getElementById('tab-btn-learning');if(b){b.classList.add('disabled');if(!document.getElementById('buyin-lock')){const s=document.createElement('span');s.className='tab-badge';s.id='buyin-lock';s.textContent='Locked';b.appendChild(s);}}if(l){l.classList.add('disabled');if(!document.getElementById('learning-lock')){const s=document.createElement('span');s.className='tab-badge';s.id='learning-lock';s.textContent='Locked';l.appendChild(s);}}switchTab('readiness',document.querySelector('[data-tab=readiness]'));}
+
+// ═══════════════════════════════════════════
+//  LEARNING PATH
+// ═══════════════════════════════════════════
+const LP_LEVELS = [
+  {
+    name: 'Explorer', icon: '🔭', tagline: 'Understand what Procedures are and when to use them',
+    xp: 100,
+    lessons: [
+      { title: 'What are Fin Procedures?', content: `<p>Fin Procedures enable Fin AI Agent to <strong>resolve complex customer queries end-to-end</strong> — not just answer questions, but actually complete multi-step processes like refund claims, account troubleshooting, and order tracking.</p><p>Think of them as writing instructions for a capable teammate. You describe the process in <strong>natural language</strong>, and Fin follows it — adapting dynamically when customers interrupt, add context, or change topics.</p><div class="lp-callout"><strong>Key distinction:</strong> Without Procedures, Fin can only answer questions from your knowledge base. With Procedures, Fin can take actions: look up orders, verify identity, process refunds, escalate with context — the full resolution flow.</div><p>Procedures combine three things:</p><ul><li><strong>Natural language instructions</strong> — written like you'd train a teammate</li><li><strong>Deterministic controls</strong> — conditions, code blocks, and branching logic for precision</li><li><strong>External integrations</strong> — Data Connectors that pull from or write to your systems via API</li></ul>` },
+      { title: 'Procedures vs Guidance vs Workflows', content: `<p>Intercom has three tools that shape Fin's behaviour. Knowing when to use each saves setup time and avoids configuration mistakes.</p><table class="lp-table"><tr><th>Feature</th><th>Purpose</th><th>Best for</th></tr><tr><td><strong>Guidance</strong></td><td>Small tweaks to <em>how</em> Fin communicates</td><td>Tone adjustments, adding/removing phrases, narrow overrides</td></tr><tr><td><strong>Procedures</strong></td><td>Step-by-step flows with branching and actions</td><td>Multi-step resolutions, data lookups, conditional logic</td></tr><tr><td><strong>Workflows</strong></td><td>Visual automations with reply buttons</td><td>Predefined paths, surveys, routing based on button clicks</td></tr></table><div class="lp-callout warning"><strong>Common mistake:</strong> Never use Guidance for multi-step instructions. Since Guidance is applied while Fin generates an answer, steps may appear incomplete, out of order, or inconsistent. Use Procedures instead.</div><p><strong>Decision framework:</strong></p><ul><li>Need to tweak a response? → <strong>Guidance</strong></li><li>Need a reliable multi-step process? → <strong>Procedure</strong></li><li>Need button-based routing or surveys? → <strong>Workflow</strong></li></ul><p>Also note: Procedures <strong>cannot be called directly from Workflows</strong>. Fin decides whether to initiate a Procedure based on customer language and trigger conditions.</p>` },
+      { title: 'Choosing your first use case', content: `<p>Your first Procedure should be <strong>narrow, repetitive, and well-understood</strong> by your support team. Don't try to automate your most complex process first.</p><p>Score candidates against these criteria:</p><table class="lp-table"><tr><th>Criteria</th><th>What to look for</th></tr><tr><td><strong>Volume</strong></td><td>High-frequency issues handled repeatedly</td></tr><tr><td><strong>Repeatability</strong></td><td>Consistent steps without requiring judgment</td></tr><tr><td><strong>API availability</strong></td><td>Well-documented existing API or quick scoping</td></tr><tr><td><strong>System ownership</strong></td><td>Clear internal team owns the data/action</td></tr><tr><td><strong>Measurability</strong></td><td>Clear success metrics definable pre-launch</td></tr></table><div class="lp-callout success"><strong>Good first candidate:</strong> Checking subscription renewal dates — requires only 3 fields (renewal date, plan name, status) from one endpoint. Simple, high-volume, clearly measurable.</div><p><strong>Three-phase approach:</strong></p><ul><li><strong>Phase 1:</strong> No integration — FAQ automation, troubleshooting flows, triage routing</li><li><strong>Phase 2:</strong> Read-only — look up info from one system (order status, account details)</li><li><strong>Phase 3:</strong> Write actions — perform actions in systems (refunds, cancellations)</li></ul><p>Start with Phase 1 or 2 to demonstrate results quickly.</p>` }
+    ],
+    quiz: [
+      { q: 'What is the main difference between Fin with and without Procedures?', opts: ['Fin responds faster with Procedures', 'Fin can resolve complex queries end-to-end, not just answer questions', 'Fin can handle more conversations simultaneously', 'Fin uses a different AI model with Procedures'], correct: 1, explain: 'Without Procedures, Fin can only answer from your knowledge base. Procedures let Fin take actions — look up data, verify identity, process refunds — to actually resolve issues.' },
+      { q: 'When should you use Guidance instead of a Procedure?', opts: ['For any instruction that involves customer data', 'For multi-step processes that need reliable ordering', 'For small tweaks to how Fin communicates (tone, phrasing)', 'For automating refund requests'], correct: 2, explain: 'Guidance is for small communication adjustments. Multi-step instructions should always use Procedures — Guidance may deliver steps out of order.' },
+      { q: 'What makes a good first Procedure candidate?', opts: ['Your most complex support process', 'A narrow, repetitive, high-volume query from a single system', 'Anything that involves writing to multiple systems', 'Queries that require significant human judgment'], correct: 1, explain: 'Start narrow and simple — high volume, consistent steps, minimal systems. You can expand scope after demonstrating value.' },
+      { q: 'Can Procedures be called directly from Workflows?', opts: ['Yes, using the @Procedure step', 'Yes, but only read-only Procedures', 'No — Fin decides whether to initiate based on customer language', 'No — you must convert all Workflows to Procedures first'], correct: 2, explain: 'Procedures are triggered by Fin based on customer intent and trigger conditions, not called from Workflow steps.' },
+      { q: 'Which phase should you start with if you have no API access?', opts: ['Phase 3 — write actions demonstrate the most value', 'Phase 2 — read-only is always the starting point', 'Phase 1 — no integration needed, use knowledge-based automation', 'You cannot start without API access'], correct: 2, explain: 'Phase 1 requires no technical integration. Build troubleshooting flows, triage logic, and FAQ automation using your existing knowledge base.' }
+    ]
+  },
+  {
+    name: 'Architect', icon: '📐', tagline: 'Map real-world processes and design procedure flows',
+    xp: 100,
+    lessons: [
+      { title: 'How to map a procedure from a real-world process', content: `<p>Before you touch the Procedure editor, you need to <strong>translate your real-world support process into a Procedure blueprint</strong>. This is the step most teams skip — and the reason most first Procedures underperform.</p><p><strong>The 4-step mapping process:</strong></p><p><strong>Step 1: Document the human workflow.</strong> Sit with an agent and write down every action they take for your target query in plain language. Be granular: "Agent opens Shopify → searches by email → clicks order → checks status field → copies tracking number → pastes into reply → asks if anything else." Every click and decision matters.</p><p><strong>Step 2: Identify data touchpoints.</strong> Go through your documented steps and mark every moment the agent accesses an external system or makes a decision. These become your <strong>Data Connector calls</strong> and <strong>Condition steps</strong>.</p><table class="lp-table"><tr><th>Human action</th><th>Procedure equivalent</th></tr><tr><td>Opens Shopify, searches order</td><td>Data Connector: GET order by ID</td></tr><tr><td>Checks if order is within 30 days</td><td>Condition: code check on order date</td></tr><tr><td>Decides refund is eligible</td><td>Condition: natural language or code</td></tr><tr><td>Processes the refund</td><td>Data Connector: POST refund action</td></tr><tr><td>Tells customer it's done</td><td>Instruction: confirm resolution</td></tr></table><p><strong>Step 3: List exact data fields per touchpoint.</strong> Don't say "we need order data." Say: "We need <em>order_status</em>, <em>tracking_number</em>, <em>delivery_date</em>, and <em>order_total</em> from the Orders API." Specific fields make engineering conversations productive and scope the Data Connector tightly.</p><p><strong>Step 4: Convert decisions into explicit rules.</strong> Every "judgment call" an agent makes needs to become a clear rule. <em>"Refund if reasonable"</em> becomes <em>"Refund if order placed within 30 days AND item status is delivered AND amount ≤ $200."</em> If a decision truly can't be made explicit, that's a handoff point — mark it as an Ask Teammate or Handoff step.</p><div class="lp-callout success"><strong>The output of this mapping exercise:</strong> A document with numbered steps, each tagged as Instruction / Data Connector / Condition / Handoff, with specific data fields and explicit rules. This IS your Procedure blueprint — building it in Intercom becomes straightforward assembly.</div>` },
+      { title: 'Trigger conditions: when should Fin activate?', content: `<p>The <strong>"When to use this Procedure"</strong> section is the most critical part of your setup. It defines when Fin activates your Procedure based on customer messages.</p><p><strong>Writing strong trigger logic:</strong></p><ul><li>Include <strong>what to trigger on</strong>: specific problems, broken features, error reports</li><li>Include <strong>what NOT to trigger on</strong>: similar but unrelated queries (feature requests, billing questions)</li><li>Be specific: "Trigger when a customer reports software not working correctly" is better than "When there's a problem"</li></ul><div class="lp-callout"><strong>How it works:</strong> Fin evaluates every incoming message against all Procedure trigger descriptions to determine the best match. Clear, specific triggers prevent false activations.</div><p>You can also <strong>train Fin with examples</strong> — provide real phrases customers use (from past conversations) as "When to use" and "When NOT to use" examples. This dramatically improves trigger accuracy.</p><p><strong>Audience targeting</strong> lets you restrict Procedures by channel (Web, iOS, WhatsApp, Email, etc.) and customer segment, so a VIP refund procedure only fires for VIP customers.</p>` },
+      { title: 'Step types: your building blocks', content: `<p>Procedures are built from a set of step types, each serving a specific purpose:</p><table class="lp-table"><tr><th>Step type</th><th>Purpose</th><th>Example</th></tr><tr><td><strong>Instruction</strong></td><td>Natural language commands</td><td>"Ask the customer for their order number"</td></tr><tr><td><strong>Condition</strong></td><td>IF/ELSE branching</td><td>If order is within 30 days → refund eligible</td></tr><tr><td><strong>Data Connector</strong></td><td>Call external APIs</td><td>Look up order status from Shopify</td></tr><tr><td><strong>Sub-procedure</strong></td><td>Reusable flows</td><td>Run identity verification sub-procedure</td></tr><tr><td><strong>Handoff</strong></td><td>Escalate to human</td><td>Transfer to billing team with context</td></tr><tr><td><strong>End</strong></td><td>Terminate procedure</td><td>Close after successful resolution</td></tr></table><p>Within Instruction steps, you access tools via the <strong>@</strong> menu: @Read attribute, @Update attribute, @Look up content, @Tag, @Add note, and more.</p><div class="lp-callout warning"><strong>Constraints to know:</strong> You cannot nest Conditions inside Conditions. You cannot mix code and natural language in a single Condition step. Dates and decimals are not supported in Condition comparisons — use code conditions for these.</div>` },
+      { title: 'Conditions and branching logic', content: `<p>Conditions create <strong>IF/ELSE branches</strong> for mutually exclusive paths. They're the backbone of complex Procedures.</p><p><strong>Two types of conditions:</strong></p><ul><li><strong>Natural language</strong> — Fin interprets: "If the customer wants a refund" (flexible, good for intent-based branching)</li><li><strong>Code conditions</strong> — Python expressions that return True/False (deterministic, good for data-based branching)</li></ul><p><strong>When to use each:</strong></p><table class="lp-table"><tr><th>Use natural language when...</th><th>Use code when...</th></tr><tr><td>Branching on customer intent or sentiment</td><td>Checking exact values, dates, or numbers</td></tr><tr><td>The condition is conversational</td><td>Critical decisions needing 100% consistency</td></tr><tr><td>Flexibility is acceptable</td><td>Comparing data from APIs</td></tr></table><div class="lp-callout"><strong>Code condition example:</strong><br><code>inputs["data_connector"]["Get_order"]["status"].lower() == "delivered" and datetime.datetime.now(datetime.timezone.utc) - datetime.datetime.fromisoformat(inputs["data_connector"]["Get_order"]["order_date"]) <= datetime.timedelta(days=30)</code><br>This checks if an order was delivered AND placed within 30 days — deterministic, no AI interpretation.</div><p><strong>Critical rule:</strong> Always add a Condition step after every Data Connector call to handle errors and empty responses. Without a fallback, Fin may escalate unexpectedly if a connector fails.</p>` },
+      { title: 'Handoffs, escalation & Ask Teammate', content: `<p>Not everything should be automated. Knowing <strong>when and how to involve humans</strong> is key to a good Procedure.</p><p><strong>Three ways humans get involved:</strong></p><ul><li><strong>Configured handoff</strong> — you've added a @Handoff step or written guidance for specific scenarios (intentional, designed)</li><li><strong>Default escalation</strong> — Fin auto-escalates when it detects frustration, loops, or explicit human requests</li><li><strong>Ask Teammate</strong> — Fin pauses, asks a teammate for a decision, then resumes automatically</li></ul><div class="lp-callout"><strong>Ask Teammate is powerful for:</strong><ul><li>High-value refund approvals (human approves, Fin executes)</li><li>Compliance-sensitive decisions (account closures, data deletion)</li><li>Testing before APIs are ready (teammate manually performs the lookup)</li></ul>The customer sees a seamless experience — they don't know Fin paused for human input.</div><p><strong>How Ask Teammate works:</strong> Configure a question, define response fields (True/False, Text), set a timeout with escalation message, and optionally notify via Slack. The teammate sees a decision card in Inbox with full context.</p>` }
+    ],
+    quiz: [
+      { q: 'What is the correct order for mapping a real-world process to a Procedure?', opts: ['Build in the editor first, then document what you built', 'Document human workflow → identify data touchpoints → list exact fields → convert decisions to rules', 'List APIs available → pick one → write instructions around it', 'Start with conditions, then add instructions around them'], correct: 1, explain: 'Always start by documenting the full human workflow, then identify where data is accessed (connector calls) and decisions are made (conditions), specify exact fields, and convert judgment calls into explicit rules. This blueprint makes building straightforward.' },
+      { q: 'What should a strong trigger description include?', opts: ['Only what to trigger on — keep it simple', 'What to trigger on AND what NOT to trigger on', 'A list of exact customer phrases only', 'The full procedure flow description'], correct: 1, explain: 'Including exclusion criteria prevents false activations on similar but unrelated queries. Specificity in both directions improves accuracy.' },
+      { q: 'Why should you add a Condition step after every Data Connector call?', opts: ['To make the procedure look more professional', 'To handle errors and empty responses — without this, Fin may escalate unexpectedly', 'It is required by the system and won\'t save without it', 'To speed up the procedure execution'], correct: 1, explain: 'Data Connectors can fail or return empty responses. A Condition step lets you handle these gracefully instead of Fin escalating unexpectedly.' },
+      { q: 'When should you use a code condition instead of natural language?', opts: ['Always — code is more reliable', 'When checking exact values, dates, or numbers that need deterministic outcomes', 'Only when you have an engineer available', 'When the procedure is customer-facing'], correct: 1, explain: 'Code conditions are deterministic — they always produce the same result for the same data. Use them for exact comparisons. Natural language is fine for intent-based branching.' },
+      { q: 'What happens during an Ask Teammate step from the customer\'s perspective?', opts: ['The conversation is handed off to a human agent', 'Fin tells the customer it\'s waiting for approval', 'The experience is seamless — they don\'t know Fin paused', 'The customer receives a survey while waiting'], correct: 2, explain: 'Fin sends a configurable waiting message, but the customer doesn\'t know a human is being consulted. When the teammate responds, Fin continues seamlessly.' },
+      { q: 'Can you nest Condition steps inside other Condition steps?', opts: ['Yes, up to 3 levels deep', 'Yes, unlimited nesting', 'No — this is a system constraint', 'Only with code conditions'], correct: 2, explain: 'Intercom doesn\'t allow nesting Conditions within Conditions. Design your branching to use flat IF/ELSE IF/ELSE structures instead.' }
+    ]
+  },
+  {
+    name: 'Builder', icon: '🔧', tagline: 'Write instructions, connect APIs, and test with Simulations',
+    xp: 100,
+    lessons: [
+      { title: 'Writing effective instructions', content: `<p>Instructions are your most-used step type. Write them like you'd brief a capable teammate — clear, specific, actionable.</p><p><strong>Dos:</strong></p><ul><li>Use concrete action verbs: <strong>ask, check, send, update, escalate</strong></li><li>One data connector call per step (Fin is most reliable with single units of work)</li><li>Provide fallback actions: "If the order is not found, ask the customer to verify the order number"</li><li>Be specific about data: "Ask for their 8-digit order number" not "Ask for order details"</li></ul><p><strong>Don'ts:</strong></p><ul><li>Avoid abstract verbs: validate, ascertain, facilitate, perform</li><li>Don't crowd multiple connector calls into one step</li><li>Don't instruct Fin to gather data that's already configured as a required connector input</li></ul><div class="lp-callout"><strong>Tools available via @:</strong> Read attribute, Update attribute, Call data connector, Look up content (searches Help Centre), Tag, Add note, Handoff to team, Handoff to Workflow, Switch procedure, End, Run sub-procedure</div><p><strong>Limitations:</strong> Fin cannot send emails, make phone calls, or remove tags. Use the supported tools instead of natural language workarounds.</p>` },
+      { title: 'Data Connectors: connecting to external systems', content: `<p>Data Connectors let Fin interact with external systems (Stripe, Shopify, Salesforce, your own APIs) during a Procedure.</p><p><strong>Setup in a Procedure:</strong></p><ul><li>Type <strong>@</strong> in an Instruction step → select "Call data connector" → choose your connector</li><li>Reference response fields with <strong>@Read attribute</strong> → connector outputs appear automatically</li><li>No response mapping needed — Fin uses the test response structure to understand the data</li></ul><p><strong>Best practices:</strong></p><ul><li><strong>One connector per step</strong> — Fin is most reliable with a single unit of work per step</li><li><strong>Call once, reuse everywhere</strong> — context persists throughout the Procedure run</li><li><strong>Keep responses minimal</strong> — irrelevant data impacts performance. Use code blocks to transform if needed</li><li><strong>Inject sensitive data directly</strong> — don't ask Fin to collect emails/IDs that already exist in Intercom attributes</li></ul><div class="lp-callout"><strong>Health monitoring:</strong> Procedures show connector health over 14 days: 🟢 Healthy (>95% success, <50KB responses), 🟡 Degraded (80-95% or ≥50KB), 🔴 Unhealthy (<80% or ≥100KB). Check this regularly.</div><p><strong>You can start building without a live API</strong> — use example JSON responses in the "Test response" tab to build and test the entire Procedure. When the real API is ready, swap it in.</p>` },
+      { title: 'Testing with Simulations', content: `<p>Simulations let you validate Procedures <strong>without any customer impact</strong>. They run in the background — no customer-facing output.</p><p><strong>Two approaches:</strong></p><ul><li><strong>AI-generated:</strong> The system suggests test scenarios based on your instructions. Quick to run.</li><li><strong>Custom:</strong> Define the opening message, mock connector data, attributes, and success criteria. Full control.</li></ul><p><strong>Three-scenario testing strategy:</strong></p><table class="lp-table"><tr><th>Scenario</th><th>What to test</th><th>Example</th></tr><tr><td><strong>Happy path</strong></td><td>Ideal flow, all conditions met</td><td>"Refund — order within 30 days, eligible"</td></tr><tr><td><strong>Risk path</strong></td><td>Likely failures, missing data, fallbacks</td><td>"Refund — order not found in system"</td></tr><tr><td><strong>Edge case</strong></td><td>Boundary conditions, ambiguous inputs</td><td>"Refund — order placed exactly 30 days ago"</td></tr></table><p><strong>Debugging failed tests:</strong> Click "See conversation" to review Fin's reasoning at each step, including its internal thoughts and conversation events (attribute updates, connector calls). Common issue: empty variables that need fallback instructions.</p><div class="lp-callout warning"><strong>Important:</strong> Simulations don't call live APIs — they use mock data you define. Sub-procedures can't be tested in isolation; trigger them through the parent Procedure.</div>` },
+      { title: 'Publishing and going live', content: `<p>Before publishing, run through this checklist:</p><ul><li><strong>AI Review</strong> — click "Review" to catch missing tools, broken references, logic issues, and unhandled else branches</li><li><strong>Simulations</strong> — run all three scenario types (happy, risk, edge)</li><li><strong>Preview</strong> — test the customer-facing experience (⚠️ live customers can see Preview messages if the Procedure is already live)</li></ul><p><strong>Publishing workflow:</strong></p><ul><li><strong>Draft</strong> → Create and configure</li><li><strong>Review</strong> → AI reviewer catches build-time issues</li><li><strong>Test</strong> → Simulations (safest) then Preview</li><li><strong>Set live</strong> → Click "Set live" when satisfied</li></ul><div class="lp-callout"><strong>Version management:</strong> Intercom keeps version history. You can roll back to a previous version or pause a live Procedure at any time. Make iterative changes — you don't need to get everything perfect on v1.</div><p><strong>Post-launch:</strong> Monitor the Procedures dashboard for triggered, resolved, handed off, escalated, and failed counts. Click into failures to see exactly what went wrong.</p>` }
+    ],
+    quiz: [
+      { q: 'How many Data Connector calls should you put in a single Instruction step?', opts: ['As many as needed for efficiency', 'Maximum of three', 'One — Fin is most reliable with a single unit of work per step', 'It doesn\'t matter for reliability'], correct: 2, explain: 'A step is a single unit of work. Fin is most reliable when you call only one data connector per step. Split multiple calls into separate steps.' },
+      { q: 'Can you build and test a Procedure before your API is live?', opts: ['No — the API must be fully built first', 'Yes — use example JSON in the Test response tab and Simulations with mock data', 'Only if you have a staging API', 'You can build but not test without a live API'], correct: 1, explain: 'You can validate all procedure logic using Simulations with example JSON responses before any live API exists. Zero engineering time wasted.' },
+      { q: 'What are the three testing scenarios you should cover?', opts: ['Unit, integration, and end-to-end', 'Simple, medium, and complex', 'Happy path, risk path, and edge cases', 'Positive, negative, and neutral'], correct: 2, explain: 'Happy path (ideal flow), risk path (likely failures and fallbacks), and edge cases (boundary conditions) create comprehensive test coverage.' },
+      { q: 'What does the AI Review check for?', opts: ['Grammar and spelling in your instructions', 'Missing tools, broken step references, logic issues, and unhandled else branches', 'Whether your APIs are responding correctly', 'Customer satisfaction predictions'], correct: 1, explain: 'The AI reviewer catches configuration issues before you go live — missing referenced tools, unreachable steps, attributes read before set, and unhandled branches.' },
+      { q: 'Do Simulations call your live APIs?', opts: ['Yes — that\'s how they validate the full flow', 'Yes, but in a sandbox mode', 'No — they use mock data you define in the simulation setup', 'Only if you enable "live mode"'], correct: 2, explain: 'Simulations never access live APIs or external systems. They use test values you define, ensuring safe testing without customer impact.' }
+    ]
+  },
+  {
+    name: 'Optimizer', icon: '🚀', tagline: 'Measure, iterate, and master advanced patterns',
+    xp: 100,
+    lessons: [
+      { title: 'Measuring Procedure performance', content: `<p>Intercom tracks six key metrics for every Procedure:</p><table class="lp-table"><tr><th>Metric</th><th>What it means</th></tr><tr><td><strong>Triggered</strong></td><td>Fin initiated the Procedure based on trigger conditions</td></tr><tr><td><strong>Pending</strong></td><td>Conversations still in progress</td></tr><tr><td><strong>Resolved</strong></td><td>Completed successfully — no escalation</td></tr><tr><td><strong>Handed off</strong></td><td>Intentionally transferred to a team/workflow (designed outcome)</td></tr><tr><td><strong>Escalated</strong></td><td>Customer requested human support during execution</td></tr><tr><td><strong>Failure</strong></td><td>Broken data connector or code condition error</td></tr></table><p><strong>Where to find them:</strong> Fin AI Agent → Train → Procedures. Click any metric count to drill into the underlying conversations.</p><div class="lp-callout"><strong>Key distinction:</strong> Handoffs are intentional (you designed the Procedure to escalate at that point). Escalations are unplanned (customer frustration, loops, explicit human requests). A high escalation rate means your Procedure needs refinement.</div><p><strong>Custom reports:</strong> Add "Fin AI Agent: Procedure triggered is Any" filter, then track handoff rate, failure count, and resolution rate over time.</p>` },
+      { title: 'Advanced: code conditions deep dive', content: `<p>Code conditions give you <strong>deterministic control</strong> — no AI interpretation, just Python that returns True or False.</p><p><strong>Common patterns:</strong></p><ul><li><strong>Boolean check:</strong> <code>inputs["temporary"]["order_verified"] == False</code></li><li><strong>String comparison:</strong> <code>inputs["temporary"]["status"].lower() == "partial"</code></li><li><strong>Date math:</strong> <code>datetime.datetime.now(datetime.timezone.utc) - datetime.datetime.fromisoformat(inputs["data_connector"]["DC"]["date"]) <= datetime.timedelta(days=30)</code></li><li><strong>Array check:</strong> <code>any(o["status"] == "fulfilled" for o in inputs["data_connector"]["DC"]["orders"])</code></li></ul><div class="lp-callout warning"><strong>Gotcha:</strong> Customer-defined attributes are always UTC-normalized ISO 8601 strings. Data connector attributes are exposed exactly as received — no normalization. Always validate array length before accessing specific indices.</div><p><strong>When code wins:</strong> Exact date calculations, complex multi-condition logic, critical actions requiring determinism, and performance-sensitive procedures. Code is faster than AI interpretation and produces explicit, auditable logic.</p>` },
+      { title: 'Sub-procedures and Agentic Switch', content: `<p><strong>Sub-procedures</strong> let you extract reusable flows — identity verification, address collection, payment confirmation — and call them from multiple parent Procedures.</p><ul><li>Call the same sub-procedure multiple times within a parent</li><li>Parent procedure halts while sub-procedure runs</li><li>Sub-procedures can't be tested in isolation — test via the parent</li></ul><p><strong>Agentic Switch</strong> is a powerful feature that lets Fin <strong>automatically switch to a different live Procedure</strong> if the customer's intent changes mid-conversation.</p><div class="lp-callout"><strong>How Agentic Switch works:</strong> Fin reviews the conversation and all Procedure trigger descriptions to determine when switching would better serve the customer. It asks clarifying questions when multiple procedures fit. The destination procedure doesn't need Agentic Switch enabled — only the source does.</div><p>This creates a <strong>fluid, conversational experience</strong> where customers don't need to start over when their needs shift during a conversation.</p>` },
+      { title: 'Continuous improvement playbook', content: `<p>Procedures aren't set-and-forget. Here's your ongoing optimization loop:</p><ul><li><strong>Weekly:</strong> Check the Procedures dashboard. Investigate any failures (broken connectors, code errors). Review escalated conversations for patterns.</li><li><strong>Monthly:</strong> Compare resolution rate trends. Identify the top reasons for handoffs — can any be automated?</li><li><strong>Quarterly:</strong> Re-evaluate your Procedure portfolio. Add new Procedures for emerging high-volume queries. Retire or merge underperforming ones.</li></ul><div class="lp-callout success"><strong>The Recommendations dashboard is your best friend:</strong> Fin AI Agent → Analyze → Recommendations. Filter by "Customer data gaps" and "Action gaps" to discover new Procedure candidates based on real conversations where Fin couldn't resolve because it lacked data or actions.</div><p><strong>Expanding scope:</strong></p><ul><li>Add more Data Connectors to existing Procedures</li><li>Move from read-only (Phase 2) to write actions (Phase 3)</li><li>Create sub-procedures for repeated patterns</li><li>Enable Agentic Switch for fluid multi-procedure experiences</li></ul>` }
+    ],
+    quiz: [
+      { q: 'What\'s the difference between a "handed off" and "escalated" conversation?', opts: ['They mean the same thing', 'Handed off = you designed it. Escalated = customer frustration or Fin stuck in a loop.', 'Handed off = customer requested. Escalated = Fin decided.', 'Escalated is more urgent than handed off'], correct: 1, explain: 'Handoffs are intentional — your Procedure includes a designed escalation point. Escalations are unplanned — triggered by customer frustration, loops, or explicit human requests.' },
+      { q: 'Why are code conditions faster than natural language conditions?', opts: ['They use a faster AI model', 'They bypass AI interpretation entirely — just Python evaluation', 'They are cached by the system', 'They aren\'t actually faster'], correct: 1, explain: 'Code conditions execute as Python and return True/False directly. No AI interpretation step means faster execution and deterministic results.' },
+      { q: 'Can a sub-procedure be tested on its own?', opts: ['Yes — each sub-procedure has its own test runner', 'Yes, but only with mock data', 'No — test it through the parent Procedure simulation', 'Only in Preview mode'], correct: 2, explain: 'Sub-procedures can\'t be tested in isolation. You must trigger them through a parent Procedure simulation to validate their behavior.' },
+      { q: 'Where do you find new Procedure candidates based on real conversation evidence?', opts: ['The Simulations tab', 'The Inbox search', 'Fin AI Agent → Analyze → Recommendations, filtered by "Customer data gaps" and "Action gaps"', 'The Knowledge Base analytics'], correct: 2, explain: 'The Recommendations dashboard shows where Fin failed because it lacked system data or actions — these are pre-validated, evidence-based Procedure candidates.' },
+      { q: 'What does Agentic Switch allow Fin to do?', opts: ['Run two Procedures simultaneously', 'Automatically switch to a different Procedure if customer intent changes mid-conversation', 'Switch between read and write modes', 'Transfer between Messenger and Email channels'], correct: 1, explain: 'Agentic Switch lets Fin review the conversation and switch to a different live Procedure when the customer\'s needs shift — creating fluid, multi-procedure experiences.' }
+    ]
+  }
+];
+
+// ─── Learning Path State ───
+let lpState = JSON.parse(localStorage.getItem('lp-state') || 'null') || { completedLevels: [], quizScores: {}, quizAnswers: {}, xp: 0 };
+if (!lpState.quizAnswers) lpState.quizAnswers = {};
+function saveLPState() { localStorage.setItem('lp-state', JSON.stringify(lpState)); }
+
+function renderLearningPath() {
+  const container = document.getElementById('lp-levels-container');
+  let html = '';
+  LP_LEVELS.forEach((level, li) => {
+    const isCompleted = lpState.completedLevels.includes(li);
+    const isLocked = li > 0 && !lpState.completedLevels.includes(li - 1);
+    const isActive = !isLocked && !isCompleted;
+    const statusClass = isCompleted ? 'done' : isActive ? 'active' : 'todo';
+    const statusText = isCompleted ? '✓ Complete' : isActive ? 'Start' : 'Locked';
+
+    html += `<div class="lp-level-card ${isLocked ? 'locked' : ''} ${isCompleted ? 'completed' : ''}" id="lp-level-${li}">
+      <div class="lp-level-header" onclick="toggleLevel(${li})">
+        <div class="lp-level-num">${isCompleted ? '✓' : li + 1}</div>
+        <div class="lp-level-info"><h3>${level.icon} ${level.name}</h3><p>${level.tagline}</p></div>
+        <span class="lp-level-status ${statusClass}">${statusText}</span>
+      </div>
+      <div class="lp-level-body"><div class="lp-level-inner">`;
+
+    level.lessons.forEach((lesson, lsi) => {
+      html += `<div class="lp-lesson"><div class="lp-lesson-title">${isCompleted ? '<span class="check">✓</span>' : ''} ${lesson.title}</div><div class="lp-lesson-content">${lesson.content}</div></div>`;
+    });
+
+    // Quiz
+    const savedAnswers = lpState.quizAnswers[li] || {};
+    const hasSubmitted = isCompleted && Object.keys(savedAnswers).length > 0;
+    html += `<div class="lp-quiz-section"><div class="lp-quiz-title">📝 Knowledge Check — ${level.name}</div>`;
+    level.quiz.forEach((qq, qi) => {
+      const savedAns = savedAnswers[qi];
+      const isCorrect = savedAns === qq.correct;
+      const qClass = hasSubmitted ? (isCorrect ? 'correct' : 'incorrect') : '';
+      html += `<div class="lp-quiz-q ${qClass}" id="lp-q-${li}-${qi}"><div class="lp-quiz-q-text">${qi + 1}. ${qq.q}</div><div class="lp-quiz-opts">`;
+      qq.opts.forEach((opt, oi) => {
+        let optClass = '';
+        if (hasSubmitted) {
+          if (oi === qq.correct) optClass = 'correct-answer';
+          else if (oi === savedAns && oi !== qq.correct) optClass = 'wrong-answer';
+        } else if (savedAns === oi) {
+          optClass = 'selected';
+        }
+        const disabled = hasSubmitted ? 'style="pointer-events:none;"' : '';
+        html += `<div class="lp-quiz-opt ${optClass}" id="lp-opt-${li}-${qi}-${oi}" onclick="selectQuizOpt(${li},${qi},${oi})" ${disabled}><span class="dot"></span>${opt}</div>`;
+      });
+      html += `</div><div class="lp-quiz-explain ${hasSubmitted ? 'visible' : ''}" id="lp-explain-${li}-${qi}">${qq.explain}</div></div>`;
+    });
+    if (hasSubmitted) {
+      const correctCount = level.quiz.filter((qq, qi) => savedAnswers[qi] === qq.correct).length;
+      html += `<div class="lp-quiz-submit"><button class="btn btn-primary" disabled style="opacity:0.4;">Submit Answers</button></div>`;
+      html += `<div id="lp-quiz-result-${li}"><div class="lp-quiz-result pass">${level.icon} ${correctCount}/${level.quiz.length} correct — Level complete! +${level.xp} XP earned</div></div>`;
+    } else {
+      html += `<div class="lp-quiz-submit"><button class="btn btn-primary" id="lp-submit-${li}" onclick="submitQuiz(${li})">Submit Answers</button></div>`;
+      html += `<div id="lp-quiz-result-${li}"></div>`;
+    }
+    html += `</div></div></div></div>`;
+  });
+  container.innerHTML = html;
+  updateXPBar();
+}
+
+function toggleLevel(li) {
+  const card = document.getElementById('lp-level-' + li);
+  if (card.classList.contains('locked')) return;
+  card.classList.toggle('expanded');
+}
+
+let quizAnswers = {};
+function selectQuizOpt(li, qi, oi) {
+  const key = `${li}-${qi}`;
+  quizAnswers[key] = oi;
+  LP_LEVELS[li].quiz[qi].opts.forEach((_, o) => {
+    document.getElementById(`lp-opt-${li}-${qi}-${o}`).classList.toggle('selected', o === oi);
+  });
+}
+
+function submitQuiz(li) {
+  const quiz = LP_LEVELS[li].quiz;
+  let correct = 0;
+
+  // Save answers to persistent state
+  if (!lpState.quizAnswers[li]) lpState.quizAnswers[li] = {};
+  quiz.forEach((qq, qi) => {
+    const key = `${li}-${qi}`;
+    const selected = quizAnswers[key];
+    if (selected !== undefined) lpState.quizAnswers[li][qi] = selected;
+  });
+
+  quiz.forEach((qq, qi) => {
+    const selected = lpState.quizAnswers[li][qi];
+    const qEl = document.getElementById(`lp-q-${li}-${qi}`);
+    const explainEl = document.getElementById(`lp-explain-${li}-${qi}`);
+
+    if (selected === undefined) return;
+
+    quiz[qi].opts.forEach((_, oi) => {
+      const optEl = document.getElementById(`lp-opt-${li}-${qi}-${oi}`);
+      optEl.style.pointerEvents = 'none';
+      if (oi === qq.correct) optEl.classList.add('correct-answer');
+      else if (oi === selected && oi !== qq.correct) optEl.classList.add('wrong-answer');
+    });
+
+    if (selected === qq.correct) { correct++; qEl.classList.add('correct'); }
+    else { qEl.classList.add('incorrect'); }
+    explainEl.classList.add('visible');
+  });
+
+  const total = quiz.length;
+  const passed = correct >= Math.ceil(total * 0.6);
+  const resultEl = document.getElementById(`lp-quiz-result-${li}`);
+
+  if (passed) {
+    resultEl.innerHTML = `<div class="lp-quiz-result pass">${LP_LEVELS[li].icon} ${correct}/${total} correct — Level complete! +${LP_LEVELS[li].xp} XP earned</div>`;
+    if (!lpState.completedLevels.includes(li)) {
+      lpState.completedLevels.push(li);
+      lpState.xp += LP_LEVELS[li].xp;
+    }
+    saveLPState();
+    // Unlock next level without destroying current quiz state
+    setTimeout(() => {
+      const nextCard = document.getElementById('lp-level-' + (li + 1));
+      if (nextCard) { nextCard.classList.remove('locked'); }
+      const curCard = document.getElementById('lp-level-' + li);
+      if (curCard) { curCard.classList.add('completed'); }
+      updateXPBar();
+      // Update status badges without full re-render
+      const numEl = curCard?.querySelector('.lp-level-num');
+      if (numEl) numEl.textContent = '✓';
+      const statusEl = curCard?.querySelector('.lp-level-status');
+      if (statusEl) { statusEl.className = 'lp-level-status done'; statusEl.textContent = '✓ Complete'; }
+      const nextStatus = nextCard?.querySelector('.lp-level-status');
+      if (nextStatus && nextStatus.classList.contains('todo')) { nextStatus.className = 'lp-level-status active'; nextStatus.textContent = 'Start'; }
+    }, 800);
+  } else {
+    resultEl.innerHTML = `<div class="lp-quiz-result fail">${correct}/${total} correct — You need ${Math.ceil(total * 0.6)}/${total} to pass. Review the lessons and try again.</div>`;
+    // Clear saved answers for this level so they can retry
+    delete lpState.quizAnswers[li];
+    saveLPState();
+    setTimeout(() => {
+      quiz.forEach((_, qi) => {
+        const qEl = document.getElementById(`lp-q-${li}-${qi}`);
+        if (qEl) { qEl.classList.remove('correct','incorrect'); }
+        document.getElementById(`lp-explain-${li}-${qi}`).classList.remove('visible');
+        quiz[qi].opts.forEach((_, oi) => {
+          const optEl = document.getElementById(`lp-opt-${li}-${qi}-${oi}`);
+          if (optEl) { optEl.classList.remove('selected','correct-answer','wrong-answer'); optEl.style.pointerEvents = ''; }
+        });
+      });
+      quizAnswers = {};
+      resultEl.innerHTML = '';
+      document.getElementById(`lp-submit-${li}`).disabled = false;
+      document.getElementById(`lp-submit-${li}`).style.opacity = '1';
+    }, 4000);
+  }
+
+  document.getElementById(`lp-submit-${li}`).disabled = true;
+  document.getElementById(`lp-submit-${li}`).style.opacity = '0.4';
+  updateXPBar();
+}
+
+function updateXPBar() {
+  const totalXP = LP_LEVELS.reduce((s, l) => s + l.xp, 0);
+  document.getElementById('lp-xp-current').textContent = lpState.xp;
+  document.getElementById('lp-xp-total').textContent = totalXP;
+  document.getElementById('lp-xp-fill').style.width = (lpState.xp / totalXP * 100) + '%';
+  LP_LEVELS.forEach((_, li) => {
+    const badge = document.getElementById('badge-' + li);
+    if (lpState.completedLevels.includes(li)) badge.classList.add('earned');
+    else badge.classList.remove('earned');
+  });
+}
+
+// ═══════════════════════════════════════════
+//  BUILD YOUR CASE
+// ═══════════════════════════════════════════
+// Checklist toggle
+function toggleBYCCheck(el) {
+  el.classList.toggle('checked');
+  el.textContent = el.classList.contains('checked') ? '✓' : '';
+  saveBYCChecklist();
+}
+function saveBYCChecklist() {
+  const checks = [...document.querySelectorAll('#byc-checklist .check')].map(el => el.classList.contains('checked'));
+  localStorage.setItem('byc-checklist', JSON.stringify(checks));
+}
+function loadBYCChecklist() {
+  const saved = JSON.parse(localStorage.getItem('byc-checklist') || '[]');
+  document.querySelectorAll('#byc-checklist .check').forEach((el, i) => {
+    if (saved[i]) { el.classList.add('checked'); el.textContent = '✓'; }
+  });
+}
+
+// ROI Calculator (moved to Build Your Case tab)
+function renderBYCROI() {
+  const el = document.getElementById('byc-roi-section');
+  if (!el) return;
+  el.innerHTML = buildROICalculator();
+}
+
+// Gap summary from readiness results
+function updateBYCGaps() {
+  const pills = document.getElementById('byc-gap-pills');
+  if (!pills) return;
+  if (answers.some(a => a < 0)) return;
+  const dims = [0,1,2,3].map(d => ({ name: DIMENSION_NAMES[d], icon: DIMENSION_ICONS[d], score: getDimScore(d), level: getScoreLevel(getDimScore(d)) }));
+  let h = '';
+  dims.forEach(d => {
+    const cls = d.level === 'high' ? 'ready' : d.level === 'mid' ? 'gap' : 'blocker';
+    const label = d.level === 'high' ? 'Ready' : d.level === 'mid' ? 'Needs Work' : 'Blocker';
+    h += `<div class="byc-gap-pill ${cls}">${d.icon} ${d.name}: ${label}</div>`;
+  });
+  pills.innerHTML = h;
+}
+
+function initBYC() {
+  renderBYCROI();
+  loadBYCChecklist();
+  updateBYCGaps();
+}
+
+// Override showResults to also update BYC gaps
+const _origShowResults = showResults;
+showResults = function() {
+  _origShowResults();
+  updateBYCGaps();
+  unlockTabs();
+};
+
+// ═══════════════════════════════════════════
+//  SHARE RESULTS
+// ═══════════════════════════════════════════
+// ⬇️ Replace this URL with your Google Apps Script web app URL after deploying
+const SHARE_WEBHOOK_URL = 'https://script.google.com/a/macros/intercom.io/s/AKfycby_CuqrgQF3XX2J1-j-h8r3rcwo1bEE1HIGaxUnhCEP1raviWHBHoqTxdN-0YrgcvQ/exec';
+
+function collectResults() {
+  const ds = [0,1,2,3].map(d => getDimScore(d));
+  const total = ds.reduce((a,b) => a+b, 0);
+  const pct = Math.round(total / 36 * 100);
+  const dims = [0,1,2,3].map(d => ({
+    name: DIMENSION_NAMES[d],
+    score: ds[d],
+    maxScore: 9,
+    level: getScoreLabel(getScoreLevel(ds[d]))
+  }));
+  const quizResults = LP_LEVELS.map((level, li) => ({
+    level: level.name,
+    completed: lpState.completedLevels.includes(li),
+    answers: lpState.quizAnswers[li] || {}
+  }));
+  return {
+    readinessScore: pct,
+    readinessLabel: pct >= 75 ? 'Ready to Build' : pct >= 45 ? 'Almost There' : 'Foundation Building',
+    dimensions: dims,
+    questionResponses: QUESTIONS.map((q, i) => ({
+      question: q.text,
+      dimension: DIMENSION_NAMES[q.dimension],
+      selectedOption: answers[i] >= 0 ? q.options[answers[i]].text : 'Not answered',
+      score: answers[i] >= 0 ? q.options[answers[i]].score : 0
+    })),
+    learningPath: quizResults,
+    timestamp: new Date().toISOString()
+  };
+}
+
+function openShareModal() {
+  const results = collectResults();
+  const preview = `Readiness: ${results.readinessScore}% (${results.readinessLabel})\n` +
+    results.dimensions.map(d => `${d.name}: ${d.score}/${d.maxScore} — ${d.level}`).join('\n');
+
+  const overlay = document.createElement('div');
+  overlay.className = 'share-overlay';
+  overlay.id = 'share-overlay';
+  overlay.onclick = function(e) { if (e.target === overlay) closeShareModal(); };
+  overlay.innerHTML = `<div class="share-modal">
+    <button class="share-close" onclick="closeShareModal()">✕</button>
+    <div id="share-form-view">
+      <h3>Share Results with Your CSM</h3>
+      <div class="share-sub">Your readiness scores and learning progress will be shared so your CSM can help build a tailored action plan.</div>
+      <div class="share-field">
+        <label>Your email</label>
+        <input type="email" id="share-email" placeholder="you@company.com" />
+      </div>
+      <div class="share-field">
+        <label>Company name</label>
+        <input type="text" id="share-company" placeholder="Acme Inc." />
+      </div>
+      <div class="share-preview"><strong>What will be shared:</strong><br>${preview.replace(/\n/g, '<br>')}</div>
+      <div id="share-error"></div>
+      <div class="share-actions">
+        <button class="btn btn-secondary" onclick="closeShareModal()">Cancel</button>
+        <button class="btn btn-primary" id="share-submit-btn" onclick="submitShare()">Send to CSM</button>
+      </div>
+    </div>
+    <div id="share-success-view" style="display:none;">
+      <div class="share-success">
+        <span class="check-big">✓</span>
+        <h3 style="margin-bottom:8px;">Results shared!</h3>
+        <p style="font-size:14px;color:var(--text-muted);line-height:1.5;">Now it's time to build your internal case and get the resources you need. Feel free to lean on your CSM for extra support.</p>
+        <a href="#" onclick="closeShareModal();switchTab('buyin',document.getElementById('tab-btn-buyin'));window.scrollTo(0,0);return false;" class="cta-link" style="margin-top:20px;display:inline-flex;">Build Your Case →</a>
+      </div>
+    </div>
+  </div>`;
+  document.body.appendChild(overlay);
+}
+
+function closeShareModal() {
+  const el = document.getElementById('share-overlay');
+  if (el) el.remove();
+}
+
+async function submitShare() {
+  const email = document.getElementById('share-email').value.trim();
+  const company = document.getElementById('share-company').value.trim();
+  const errEl = document.getElementById('share-error');
+
+  if (!email || !company) {
+    errEl.innerHTML = '<div class="share-error">Please fill in both fields.</div>';
+    return;
+  }
+  if (!email.includes('@')) {
+    errEl.innerHTML = '<div class="share-error">Please enter a valid email address.</div>';
+    return;
+  }
+
+  const btn = document.getElementById('share-submit-btn');
+  btn.disabled = true;
+  btn.textContent = 'Sending...';
+  errEl.innerHTML = '';
+
+  const results = collectResults();
+  const payload = { email, company, ...results };
+
+  try {
+    // Use hidden form + iframe to bypass CORS/redirect issues with Apps Script
+    let iframe = document.getElementById('share-iframe');
+    if (!iframe) {
+      iframe = document.createElement('iframe');
+      iframe.id = 'share-iframe';
+      iframe.name = 'share-iframe';
+      iframe.style.display = 'none';
+      document.body.appendChild(iframe);
+    }
+    const form = document.createElement('form');
+    form.method = 'POST';
+    form.action = SHARE_WEBHOOK_URL;
+    form.target = 'share-iframe';
+    form.style.display = 'none';
+    const input = document.createElement('input');
+    input.type = 'hidden';
+    input.name = 'payload';
+    input.value = JSON.stringify(payload);
+    form.appendChild(input);
+    document.body.appendChild(form);
+    form.submit();
+    form.remove();
+
+    // Give it a moment for the submission to complete
+    await new Promise(r => setTimeout(r, 1500));
+    document.getElementById('share-form-view').style.display = 'none';
+    document.getElementById('share-success-view').style.display = 'block';
+  } catch (err) {
+    errEl.innerHTML = '<div class="share-error">Something went wrong. Please try again or contact your CSM directly.</div>';
+    btn.disabled = false;
+    btn.textContent = 'Send to CSM';
+  }
+}
+
+// Initialize
+document.addEventListener('DOMContentLoaded', () => { renderLearningPath(); initBYC(); });
+
+</script>
+</body>
+</html>
