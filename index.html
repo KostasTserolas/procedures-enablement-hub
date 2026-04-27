@@ -1173,8 +1173,8 @@ showResults = function() {
 // ═══════════════════════════════════════════
 //  SHARE RESULTS
 // ═══════════════════════════════════════════
-// ⬇️ Replace this URL with your Google Apps Script web app URL after deploying
-const SHARE_WEBHOOK_URL = 'https://script.google.com/a/macros/intercom.io/s/AKfycby_CuqrgQF3XX2J1-j-h8r3rcwo1bEE1HIGaxUnhCEP1raviWHBHoqTxdN-0YrgcvQ/exec';
+const SHARE_FORM_URL = 'https://docs.google.com/forms/d/e/1DDp3UTL7TKheRc-men_NXvFJOz2CAw_ALbuCAh-WGEY/formResponse';
+const SHARE_FIELDS = { email: 'entry.254121465', company: 'entry.558241959', results: 'entry.1710871377' };
 
 function collectResults() {
   const ds = [0,1,2,3].map(d => getDimScore(d));
@@ -1275,7 +1275,7 @@ async function submitShare() {
   const payload = { email, company, ...results };
 
   try {
-    // Use hidden form + iframe to bypass CORS/redirect issues with Apps Script
+    // Submit to Google Form via hidden iframe
     let iframe = document.getElementById('share-iframe');
     if (!iframe) {
       iframe = document.createElement('iframe');
@@ -1284,16 +1284,28 @@ async function submitShare() {
       iframe.style.display = 'none';
       document.body.appendChild(iframe);
     }
+    const resultsText = `Readiness: ${results.readinessScore}% (${results.readinessLabel})\n\n` +
+      `Dimensions:\n` + results.dimensions.map(d => `  ${d.name}: ${d.score}/${d.maxScore} — ${d.level}`).join('\n') +
+      `\n\nQuestion Responses:\n` + results.questionResponses.map(q => `  [${q.dimension}] ${q.question}\n  → ${q.selectedOption} (${q.score}/3)`).join('\n') +
+      `\n\nLearning Path:\n` + results.learningPath.map(l => `  ${l.level}: ${l.completed ? 'Completed' : 'Not completed'}`).join('\n') +
+      `\n\nTimestamp: ${results.timestamp}`;
     const form = document.createElement('form');
     form.method = 'POST';
-    form.action = SHARE_WEBHOOK_URL;
+    form.action = SHARE_FORM_URL;
     form.target = 'share-iframe';
     form.style.display = 'none';
-    const input = document.createElement('input');
-    input.type = 'hidden';
-    input.name = 'payload';
-    input.value = JSON.stringify(payload);
-    form.appendChild(input);
+    const fields = [
+      [SHARE_FIELDS.email, email],
+      [SHARE_FIELDS.company, company],
+      [SHARE_FIELDS.results, resultsText]
+    ];
+    fields.forEach(([name, value]) => {
+      const input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = name;
+      input.value = value;
+      form.appendChild(input);
+    });
     document.body.appendChild(form);
     form.submit();
     form.remove();
