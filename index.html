@@ -574,46 +574,47 @@
   <!-- ROI Calculator -->
   <div id="byc-roi-section"></div>
 
-  <!-- Stakeholder Map -->
-  <div class="byc-section">
-    <div class="byc-section-title">🤝 Stakeholder Map</div>
-    <div class="byc-section-sub">Every successful Procedures rollout needs four roles aligned. Identify yours below.</div>
-
-    <div class="byc-stakeholder">
-      <div class="byc-stakeholder-icon" style="background:var(--accent-bg);border:1px solid var(--accent-border);">🏆</div>
-      <div>
-        <h4>Champion</h4>
-        <div class="role">That's you</div>
-        <p>Owns the initiative day-to-day. Drives the project, removes blockers, and reports progress. You're already here — that's step one done.</p>
-      </div>
+  <!-- Stakeholder Map (collapsible) -->
+  <div class="byc-pitch-card" onclick="this.classList.toggle('expanded')">
+    <div class="byc-pitch-header">
+      <span style="font-size:18px;">🤝</span>
+      <h4>Stakeholder Map — 4 roles you need aligned</h4>
+      <span class="byc-pitch-chevron">▼</span>
     </div>
-
-    <div class="byc-stakeholder">
-      <div class="byc-stakeholder-icon" style="background:var(--green-bg);border:1px solid var(--green-border);">🎯</div>
-      <div>
-        <h4>Direct Sponsor</h4>
-        <div class="role">Typically: Head of Support / VP CX</div>
-        <p>Allocates priority and budget. They approve time for this project and grant mandate across teams. <strong>Win this person first</strong> — everything else follows.</p>
+    <div class="byc-pitch-body"><div class="byc-pitch-inner" style="padding-top:18px;">
+      <div class="byc-stakeholder">
+        <div class="byc-stakeholder-icon" style="background:var(--accent-bg);border:1px solid var(--accent-border);">🏆</div>
+        <div>
+          <h4>Champion</h4>
+          <div class="role">That's you</div>
+          <p>Owns the initiative day-to-day. Drives the project, removes blockers, and reports progress. You're already here — that's step one done.</p>
+        </div>
       </div>
-    </div>
-
-    <div class="byc-stakeholder">
-      <div class="byc-stakeholder-icon" style="background:var(--blue-bg);border:1px solid var(--blue-border);">🔧</div>
-      <div>
-        <h4>System Owner(s)</h4>
-        <div class="role">Typically: Salesforce Admin / Billing Team Lead / Tool Admin</div>
-        <p>Controls access to the systems your Procedures will read from or write to. You need their approval for API credentials and data access.</p>
+      <div class="byc-stakeholder">
+        <div class="byc-stakeholder-icon" style="background:var(--green-bg);border:1px solid var(--green-border);">🎯</div>
+        <div>
+          <h4>Direct Sponsor</h4>
+          <div class="role">Typically: Head of Support / VP CX</div>
+          <p>Allocates priority and budget. They approve time for this project and grant mandate across teams. <strong>Win this person first</strong> — everything else follows.</p>
+        </div>
       </div>
-    </div>
-
-    <div class="byc-stakeholder">
-      <div class="byc-stakeholder-icon" style="background:var(--yellow-bg);border:1px solid var(--yellow-border);">⚙️</div>
-      <div>
-        <h4>Technical Lead</h4>
-        <div class="role">Typically: Developer / Engineering Manager / Solutions Architect</div>
-        <p>Sets up Data Connectors, configures API endpoints, manages authentication. For Phase 1 (no integration), this role is optional.</p>
+      <div class="byc-stakeholder">
+        <div class="byc-stakeholder-icon" style="background:var(--blue-bg);border:1px solid var(--blue-border);">🔧</div>
+        <div>
+          <h4>System Owner(s)</h4>
+          <div class="role">Typically: Salesforce Admin / Billing Team Lead / Tool Admin</div>
+          <p>Controls access to the systems your Procedures will read from or write to. You need their approval for API credentials and data access.</p>
+        </div>
       </div>
-    </div>
+      <div class="byc-stakeholder">
+        <div class="byc-stakeholder-icon" style="background:var(--yellow-bg);border:1px solid var(--yellow-border);">⚙️</div>
+        <div>
+          <h4>Technical Lead</h4>
+          <div class="role">Typically: Developer / Engineering Manager / Solutions Architect</div>
+          <p>Sets up Data Connectors, configures API endpoints, manages authentication. For Phase 1 (no integration), this role is optional.</p>
+        </div>
+      </div>
+    </div></div>
   </div>
 
   <!-- Tailored Pitches -->
@@ -701,94 +702,124 @@
     </div>
   </div>
 
-  <!-- Objection Handling -->
-  <div class="byc-section">
-    <div class="byc-section-title">🛡️ Objection Handling</div>
-    <div class="byc-section-sub">The most common pushback you'll hear, and how to respond.</div>
-
-    <div class="byc-objection">
-      <div class="byc-objection-q">⚡ "We don't have engineering capacity right now."</div>
-      <div class="byc-objection-a">Start with <strong>Phase 1 — no engineering needed</strong>. Build Procedures using your existing knowledge base for FAQ automation, troubleshooting flows, and triage routing. Use <strong>Ask Teammate</strong> as a bridge for data lookups. When engineering capacity opens, you'll have a validated use case and a one-sentence API spec ready to go.</div>
+  <!-- Objection Handling (collapsible) -->
+  <div class="byc-pitch-card" onclick="this.classList.toggle('expanded')">
+    <div class="byc-pitch-header">
+      <span style="font-size:18px;">🛡️</span>
+      <h4>Objection Handling — 6 common pushbacks and how to respond</h4>
+      <span class="byc-pitch-chevron">▼</span>
     </div>
-
-    <div class="byc-objection">
-      <div class="byc-objection-q">⚡ "It's not on this quarter's roadmap."</div>
-      <div class="byc-objection-a">Use this quarter to <strong>prepare</strong>: document processes, map data fields, validate use cases via the Recommendations dashboard, and run Phase 1. When the next planning cycle arrives, you'll have <strong>results from Phase 1</strong> and a scoped, low-risk ask for Phase 2.</div>
-    </div>
-
-    <div class="byc-objection">
-      <div class="byc-objection-q">⚡ "What if Fin makes mistakes with customer data?"</div>
-      <div class="byc-objection-a"><strong>Procedures are deterministic, not generative.</strong> Fin follows your exact steps — it doesn't improvise. Code conditions use Python expressions (True/False), not AI interpretation. You can test everything with Simulations (no live customer impact) before publishing. Plus, every Procedure has version history and a pause button.</div>
-    </div>
-
-    <div class="byc-objection">
-      <div class="byc-objection-q">⚡ "Our processes are too complex for automation."</div>
-      <div class="byc-objection-a">You don't automate your most complex process first. <strong>Pick the narrowest, most repetitive query</strong> — one system, one lookup, clear rules. Prove value there. Complex processes can be partially automated: Fin handles the first 80% (data collection, verification, lookup) and hands off the judgment call to a human.</div>
-    </div>
-
-    <div class="byc-objection">
-      <div class="byc-objection-q">⚡ "We tried automation before and it hurt CSAT."</div>
-      <div class="byc-objection-a">Previous automation likely used rigid, menu-driven flows. <strong>Fin Procedures are conversational</strong> — customers speak naturally, Fin adapts dynamically. There's no "Press 1 for X". Test this claim: run Simulations, then use Preview mode with a small audience segment before going broad. Monitor CSAT by procedure.</div>
-    </div>
-
-    <div class="byc-objection">
-      <div class="byc-objection-q">⚡ "Our team is worried about job security."</div>
-      <div class="byc-objection-a">Procedures handle <strong>repetitive, low-skill queries</strong> — the work agents find least rewarding. This <strong>frees agents for higher-value work</strong>: complex problem-solving, relationship building, technical troubleshooting. Frame it as: "This takes away the boring work and gives you time for the work that actually matters."</div>
-    </div>
+    <div class="byc-pitch-body"><div class="byc-pitch-inner" style="padding-top:18px;">
+      <div class="byc-objection">
+        <div class="byc-objection-q">⚡ "We don't have engineering capacity right now."</div>
+        <div class="byc-objection-a">Start with <strong>Phase 1 — no engineering needed</strong>. Build Procedures using your existing knowledge base for FAQ automation, troubleshooting flows, and triage routing. Use <strong>Ask Teammate</strong> as a bridge for data lookups. When engineering capacity opens, you'll have a validated use case and a one-sentence API spec ready to go.</div>
+      </div>
+      <div class="byc-objection">
+        <div class="byc-objection-q">⚡ "It's not on this quarter's roadmap."</div>
+        <div class="byc-objection-a">Use this quarter to <strong>prepare</strong>: document processes, map data fields, validate use cases via the Recommendations dashboard, and run Phase 1. When the next planning cycle arrives, you'll have <strong>results from Phase 1</strong> and a scoped, low-risk ask for Phase 2.</div>
+      </div>
+      <div class="byc-objection">
+        <div class="byc-objection-q">⚡ "What if Fin makes mistakes with customer data?"</div>
+        <div class="byc-objection-a"><strong>Procedures are deterministic, not generative.</strong> Fin follows your exact steps — it doesn't improvise. Code conditions use Python expressions (True/False), not AI interpretation. You can test everything with Simulations (no live customer impact) before publishing. Plus, every Procedure has version history and a pause button.</div>
+      </div>
+      <div class="byc-objection">
+        <div class="byc-objection-q">⚡ "Our processes are too complex for automation."</div>
+        <div class="byc-objection-a">You don't automate your most complex process first. <strong>Pick the narrowest, most repetitive query</strong> — one system, one lookup, clear rules. Prove value there. Complex processes can be partially automated: Fin handles the first 80% (data collection, verification, lookup) and hands off the judgment call to a human.</div>
+      </div>
+      <div class="byc-objection">
+        <div class="byc-objection-q">⚡ "We tried automation before and it hurt CSAT."</div>
+        <div class="byc-objection-a">Previous automation likely used rigid, menu-driven flows. <strong>Fin Procedures are conversational</strong> — customers speak naturally, Fin adapts dynamically. There's no "Press 1 for X". Test this claim: run Simulations, then use Preview mode with a small audience segment before going broad. Monitor CSAT by procedure.</div>
+      </div>
+      <div class="byc-objection">
+        <div class="byc-objection-q">⚡ "Our team is worried about job security."</div>
+        <div class="byc-objection-a">Procedures handle <strong>repetitive, low-skill queries</strong> — the work agents find least rewarding. This <strong>frees agents for higher-value work</strong>: complex problem-solving, relationship building, technical troubleshooting. Frame it as: "This takes away the boring work and gives you time for the work that actually matters."</div>
+      </div>
+    </div></div>
   </div>
 
-  <!-- Implementation Timeline -->
-  <div class="byc-section">
-    <div class="byc-section-title">📅 Implementation Roadmap</div>
-    <div class="byc-section-sub">A realistic 6-week timeline from "interested" to "live and measuring results." Your Intercom CSM can support you at every stage — lean on them for best practices, use case validation, and hands-on guidance during build and launch.</div>
-
-    <div class="byc-timeline">
-      <div class="byc-timeline-item">
-        <div class="byc-timeline-dot"></div>
-        <h4>Week 1: Assess & Learn</h4>
-        <p>Complete the Readiness Check. Map your use case into a detailed flowchart with exact data fields, systems, and decision rules. Identify which API endpoints you'll need. Your Intercom CSM can help you validate candidates and prioritise based on what they've seen work for similar teams.</p>
-      </div>
-      <div class="byc-timeline-item">
-        <div class="byc-timeline-dot" style="background:var(--blue);"></div>
-        <h4>Week 2: Map & Document</h4>
-        <p>Shadow agents. Document every step of your #1 use case — exact fields per step, which system holds them, read vs. write. Convert judgment calls into explicit rules. This produces your Procedure blueprint and a precise API spec for engineering.</p>
-      </div>
-      <div class="byc-timeline-item">
-        <div class="byc-timeline-dot" style="background:var(--accent);"></div>
-        <h4>Week 3: Build Your First Procedure</h4>
-        <p>Build the Procedure in Intercom using your blueprint. Configure triggers, add Instruction and Condition steps, set up Data Connectors. Your Intercom CSM can review your setup and share common patterns from other customers.</p>
-      </div>
-      <div class="byc-timeline-item">
-        <div class="byc-timeline-dot" style="background:var(--yellow);"></div>
-        <h4>Week 4: Test & Refine</h4>
-        <p>Run Simulations for happy path, error path, and edge cases. Use AI Review to catch issues. Preview with a small audience segment. Fix gaps and iterate — your Intercom CSM can help troubleshoot common issues.</p>
-      </div>
-      <div class="byc-timeline-item">
-        <div class="byc-timeline-dot" style="background:var(--green);"></div>
-        <h4>Week 5: Launch</h4>
-        <p>Set live with full confidence. Monitor metrics from day one: triggered, resolved, escalated, failed. Share early results with your sponsor to validate the investment.</p>
-      </div>
-      <div class="byc-timeline-item">
-        <div class="byc-timeline-dot" style="background:var(--green);"></div>
-        <h4>Week 6: Monitor & Iterate</h4>
-        <p>Investigate failures and escalation patterns. Optimise trigger descriptions, add missing conditions, refine instructions based on real conversations. Use results to build the case for your next Procedure — your Intercom CSM can help you plan the expansion.</p>
-      </div>
+  <!-- Implementation Roadmap (collapsible) -->
+  <div class="byc-pitch-card" onclick="this.classList.toggle('expanded')">
+    <div class="byc-pitch-header">
+      <span style="font-size:18px;">📅</span>
+      <h4>Implementation Roadmap — 6 weeks to go live</h4>
+      <span class="byc-pitch-chevron">▼</span>
     </div>
+    <div class="byc-pitch-body"><div class="byc-pitch-inner" style="padding-top:18px;">
+      <p style="margin-bottom:16px;">Your Intercom CSM can support you at every stage — lean on them for best practices, use case validation, and hands-on guidance during build and launch.</p>
+      <div class="byc-timeline">
+        <div class="byc-timeline-item"><div class="byc-timeline-dot"></div><h4>Week 1: Assess & Learn</h4><p>Complete the Readiness Check. Map your use case into a detailed flowchart with exact data fields, systems, and decision rules. Your Intercom CSM can help you validate candidates.</p></div>
+        <div class="byc-timeline-item"><div class="byc-timeline-dot" style="background:var(--blue);"></div><h4>Week 2: Map & Document</h4><p>Shadow agents. Document every step — exact fields per step, which system holds them, read vs. write. Convert judgment calls into explicit rules. This IS your Procedure blueprint.</p></div>
+        <div class="byc-timeline-item"><div class="byc-timeline-dot" style="background:var(--accent);"></div><h4>Week 3: Build Your First Procedure</h4><p>Build the Procedure in Intercom using your blueprint. Configure triggers, add steps, set up Data Connectors. Your Intercom CSM can review your setup.</p></div>
+        <div class="byc-timeline-item"><div class="byc-timeline-dot" style="background:var(--yellow);"></div><h4>Week 4: Test & Refine</h4><p>Run Simulations for happy path, error path, and edge cases. Use AI Review to catch issues. Preview with a small audience segment.</p></div>
+        <div class="byc-timeline-item"><div class="byc-timeline-dot" style="background:var(--green);"></div><h4>Week 5: Launch</h4><p>Set live with full confidence. Monitor metrics from day one: triggered, resolved, escalated, failed. Share early results with your sponsor.</p></div>
+        <div class="byc-timeline-item"><div class="byc-timeline-dot" style="background:var(--green);"></div><h4>Week 6: Monitor & Iterate</h4><p>Investigate failures and escalation patterns. Optimise triggers, add missing conditions, refine instructions. Use results to build the case for your next Procedure.</p></div>
+      </div>
+    </div></div>
   </div>
 
-  <!-- Pre-Meeting Checklist -->
-  <div class="byc-section">
-    <div class="byc-section-title">✅ Pre-Meeting Checklist</div>
-    <div class="byc-section-sub">Before your pitch meeting, make sure you have these ready. Click to track your progress.</div>
-    <ul class="byc-checklist" id="byc-checklist">
-      <li><div class="check" onclick="toggleBYCCheck(this)"></div><div>Top 3 use case candidates with monthly volume data</div></li>
-      <li><div class="check" onclick="toggleBYCCheck(this)"></div><div>ROI calculation showing monthly/annual savings</div></li>
-      <li><div class="check" onclick="toggleBYCCheck(this)"></div><div>Process documentation for your #1 candidate (step-by-step)</div></li>
-      <li><div class="check" onclick="toggleBYCCheck(this)"></div><div>List of specific API fields needed per step</div></li>
-      <li><div class="check" onclick="toggleBYCCheck(this)"></div><div>Stakeholder names for Champion, Sponsor, System Owner, Tech Lead</div></li>
-      <li><div class="check" onclick="toggleBYCCheck(this)"></div><div>One-line ask: what you need from this meeting (time, access, approval)</div></li>
-      <li><div class="check" onclick="toggleBYCCheck(this)"></div><div>Objection responses prepared for likely pushback</div></li>
-    </ul>
+  <!-- Pre-Meeting Checklist (collapsible) -->
+  <div class="byc-pitch-card" onclick="event.target.closest('.byc-pitch-card').classList.toggle('expanded')">
+    <div class="byc-pitch-header">
+      <span style="font-size:18px;">✅</span>
+      <h4>Pre-Meeting Checklist — 7 items to prepare</h4>
+      <span class="byc-pitch-chevron">▼</span>
+    </div>
+    <div class="byc-pitch-body"><div class="byc-pitch-inner" style="padding-top:18px;">
+      <p style="margin-bottom:12px;font-size:13px;color:var(--text-muted);">Click items to track your progress.</p>
+      <ul class="byc-checklist" id="byc-checklist">
+        <li><div class="check" onclick="event.stopPropagation();toggleBYCCheck(this)"></div><div>Top 3 use case candidates with monthly volume data</div></li>
+        <li><div class="check" onclick="event.stopPropagation();toggleBYCCheck(this)"></div><div>ROI calculation showing monthly/annual savings</div></li>
+        <li><div class="check" onclick="event.stopPropagation();toggleBYCCheck(this)"></div><div>Process documentation for your #1 candidate (step-by-step)</div></li>
+        <li><div class="check" onclick="event.stopPropagation();toggleBYCCheck(this)"></div><div>List of specific API fields needed per step</div></li>
+        <li><div class="check" onclick="event.stopPropagation();toggleBYCCheck(this)"></div><div>Stakeholder names for Champion, Sponsor, System Owner, Tech Lead</div></li>
+        <li><div class="check" onclick="event.stopPropagation();toggleBYCCheck(this)"></div><div>One-line ask: what you need from this meeting (time, access, approval)</div></li>
+        <li><div class="check" onclick="event.stopPropagation();toggleBYCCheck(this)"></div><div>Objection responses prepared for likely pushback</div></li>
+      </ul>
+    </div></div>
+  </div>
+
+  <!-- Quick Start: Stripe & Shopify -->
+  <div style="margin-top:32px;">
+    <div style="font-size:16px;font-weight:700;margin-bottom:6px;">⚡ Quick Start Templates</div>
+    <div style="font-size:13px;color:var(--text-muted);margin-bottom:16px;line-height:1.5;">Already using Stripe or Shopify? Intercom has pre-built integrations and Procedure templates for these platforms — you can skip much of the API setup and go live faster. <strong>If you don't use these providers, skip this section.</strong></div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+      <div class="byc-pitch-card" onclick="this.classList.toggle('expanded')" style="margin-bottom:0;">
+        <div class="byc-pitch-header">
+          <span style="font-size:24px;">💳</span>
+          <h4>Stripe</h4>
+          <span class="byc-pitch-chevron">▼</span>
+        </div>
+        <div class="byc-pitch-body"><div class="byc-pitch-inner">
+          <p><strong>What's available:</strong></p>
+          <ul>
+            <li><strong>Pre-built Data Connector</strong> — Intercom's native Stripe integration provides ready-made API access to customer, subscription, invoice, and payment data</li>
+            <li><strong>Common Procedure templates:</strong> subscription status lookup, invoice queries, payment method updates, refund processing</li>
+            <li><strong>Zero custom API work</strong> — connect your Stripe account in Intercom settings, then reference Stripe data directly in your Procedures</li>
+          </ul>
+          <p><strong>What this means for your pitch:</strong> You can tell engineering "we don't need a custom API — Intercom already integrates with Stripe." This removes the biggest technical blocker for billing/subscription Procedures.</p>
+          <div class="lp-callout success"><strong>Time to first Procedure:</strong> With Stripe connected, you can have a working subscription-lookup Procedure in under an hour — no engineering needed.</div>
+        </div></div>
+      </div>
+
+      <div class="byc-pitch-card" onclick="this.classList.toggle('expanded')" style="margin-bottom:0;">
+        <div class="byc-pitch-header">
+          <span style="font-size:24px;">🛍️</span>
+          <h4>Shopify</h4>
+          <span class="byc-pitch-chevron">▼</span>
+        </div>
+        <div class="byc-pitch-body"><div class="byc-pitch-inner">
+          <p><strong>What's available:</strong></p>
+          <ul>
+            <li><strong>Pre-built Data Connector</strong> — Intercom's native Shopify integration gives Fin access to order status, tracking, product details, and customer purchase history</li>
+            <li><strong>Common Procedure templates:</strong> order status tracking, return/refund eligibility checks, delivery updates, order cancellation flows</li>
+            <li><strong>Automatic data sync</strong> — Shopify customer data appears as Intercom attributes, reducing the fields Fin needs to collect</li>
+          </ul>
+          <p><strong>What this means for your pitch:</strong> Your #1 Procedure candidate is probably "Where is my order?" — and with Shopify connected, Fin can answer this end-to-end without any custom API work.</p>
+          <div class="lp-callout success"><strong>Time to first Procedure:</strong> Connect Shopify, build an order-status Procedure using the template, and go live within a day.</div>
+        </div></div>
+      </div>
+    </div>
   </div>
 
   <!-- CTA to Learning Path -->
@@ -1134,12 +1165,13 @@ function loadBYCChecklist() {
   });
 }
 
-// ROI Calculator (moved to Build Your Case tab)
+// ROI Calculator for Build Your Case (unique IDs to avoid conflict with Readiness tab)
 function renderBYCROI() {
   const el = document.getElementById('byc-roi-section');
   if (!el) return;
-  el.innerHTML = buildROICalculator();
+  el.innerHTML = `<div class="byc-section"><div class="byc-section-title">📊 ROI Calculator</div><div class="byc-section-sub">Estimate savings with outcome-based pricing — you pay $0.99 per Fin resolution, not per conversation. Use these numbers in your pitch.</div><div class="roi-inputs"><div class="roi-field"><label>Monthly volume of this query type</label><div class="field-helper">Conversations per month for the use case you'd automate</div><div class="roi-input-row"><input type="number" id="byc-roi-volume" placeholder="e.g. 500" min="0" oninput="calcBYCROI()"><span class="suffix">conversations / month</span></div></div><div class="roi-field"><label>Current cost per resolution</label><div class="field-helper">Blended cost today (agent salary + overhead ÷ resolutions). Industry avg: $5–$15.</div><div class="roi-input-row"><span class="prefix">$</span><input type="number" id="byc-roi-cost" placeholder="e.g. 8" min="0" step="0.5" oninput="calcBYCROI()"><span class="suffix">per resolution</span></div></div><div class="roi-field"><label>Expected Fin automation rate</label><div class="field-helper">Conservative: 50%. Strong fit: 70–80%.</div><div class="roi-slider-row"><input type="range" id="byc-roi-rate" min="20" max="95" value="65" oninput="calcBYCROI()"><span class="roi-slider-value" id="byc-roi-rate-display">65%</span></div></div></div><div class="roi-results" id="byc-roi-results"><div class="roi-grid"><div class="roi-stat"><div class="roi-stat-label">Current Monthly Cost</div><div class="roi-stat-value cost" id="byc-roi-current-cost">—</div><div class="roi-stat-sub" id="byc-roi-current-sub"></div></div><div class="roi-stat"><div class="roi-stat-label">Fin Monthly Cost</div><div class="roi-stat-value fin" id="byc-roi-fin-cost">—</div><div class="roi-stat-sub" id="byc-roi-fin-sub"></div></div><div class="roi-stat"><div class="roi-stat-label">Monthly Savings</div><div class="roi-stat-value savings" id="byc-roi-monthly-savings">—</div></div><div class="roi-stat"><div class="roi-stat-label">Annual Savings</div><div class="roi-stat-value savings" id="byc-roi-annual-savings">—</div></div></div><div class="roi-highlight"><div class="roi-highlight-label">Cost Reduction</div><div class="roi-highlight-value" id="byc-roi-pct">—</div><div class="roi-highlight-sub" id="byc-roi-highlight-sub"></div></div><div class="roi-note"><strong>How it works:</strong> Fin charges <strong>$0.99 per resolution</strong>. Queries Fin can't resolve go to your team at no Fin cost.</div></div></div>`;
 }
+function calcBYCROI(){const v=parseFloat(document.getElementById('byc-roi-volume').value)||0;const c=parseFloat(document.getElementById('byc-roi-cost').value)||0;const r=parseInt(document.getElementById('byc-roi-rate').value);document.getElementById('byc-roi-rate-display').textContent=r+'%';const el=document.getElementById('byc-roi-results');if(v<=0||c<=0){el.classList.remove('visible');return;}el.classList.add('visible');const fr=Math.round(v*r/100),hr=v-fr,ct=v*c,fc=fr*0.99,hc=hr*c,nt=fc+hc,s=ct-nt,as=s*12,p=Math.round(s/ct*100);const f=n=>n>=1000?'$'+n.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:0}):'$'+n.toFixed(2);document.getElementById('byc-roi-current-cost').textContent=f(ct);document.getElementById('byc-roi-current-sub').textContent=`${v.toLocaleString()} × $${c.toFixed(2)}`;document.getElementById('byc-roi-fin-cost').textContent=f(nt);document.getElementById('byc-roi-fin-sub').textContent=`${fr.toLocaleString()} Fin × $0.99 + ${hr.toLocaleString()} human × $${c.toFixed(2)}`;document.getElementById('byc-roi-monthly-savings').textContent=f(s);document.getElementById('byc-roi-annual-savings').textContent=f(as);document.getElementById('byc-roi-pct').textContent=p+'%';document.getElementById('byc-roi-highlight-sub').textContent=`from $${c.toFixed(2)} to $${(nt/v).toFixed(2)} blended per query`;}
 
 // Gap summary from readiness results
 function updateBYCGaps() {
